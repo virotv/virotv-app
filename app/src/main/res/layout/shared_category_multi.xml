@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="250dp"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_margin="5dp"
+    android:orientation="vertical"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:id="@+id/rows">
+        <androidx.cardview.widget.CardView
+            android:id="@+id/containerHolder"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            app:cardElevation="0dp"
+            app:cardUseCompatPadding="true"
+            app:cardBackgroundColor="@color/black"
+            app:cardCornerRadius="@dimen/carousel_radius">
+                <ImageView
+                    android:id="@+id/categoryThumbnail"
+                    android:adjustViewBounds="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:scaleType="centerInside"
+                    android:contentDescription="@string/multi_category" />
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/categoryTitle"
+            android:visibility="gone"
+            android:fontFamily="@font/inter_regular"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"/>
+</LinearLayout>

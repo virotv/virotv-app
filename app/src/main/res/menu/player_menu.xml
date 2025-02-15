@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".mobile.activities.MobiPlayVideo">
+    <item
+        android:id="@+id/media_route_menu_item"
+        android:title="@string/cast"
+        android:icon="@drawable/baseline_cast_24"
+        app:showAsAction="always"/>
+
+    <item android:id="@+id/shareVideo"
+        android:visible="false"
+        android:title="@string/share_video"
+        android:icon="@drawable/share"
+        app:showAsAction="collapseActionView|ifRoom"/>
+
+
+    <item android:id="@+id/mobiSubtitle"
+        android:title="@string/subtitles"
+        android:icon="@drawable/ic_baseline_closed_caption_on_24"
+        app:showAsAction="collapseActionView|ifRoom"/>
+
+<!--    <item android:id="@+id/addToList"-->
+<!--        android:visible="false"-->
+<!--        android:title="@string/add_to_list"-->
+<!--        android:icon="@drawable/baseline_playlist_add_24"-->
+<!--        app:showAsAction="never"/>-->
+</menu>

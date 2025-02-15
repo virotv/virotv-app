@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/mainLayoutScreenSaver"
+    tools:context=".tv.activities.TVScreenSaver">
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <com.bosphere.fadingedgelayout.FadingEdgeLayout
+                android:id="@+id/screenSaverHolder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="-80dp"
+                    android:layout_marginEnd="-80dp">
+
+                    <ImageView
+                        android:id="@+id/backgroundImg1"
+                        android:adjustViewBounds="true"
+                        android:background="@color/transparent"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"/>
+
+                    <ImageView
+                        android:id="@+id/backgroundImg2"
+                        android:adjustViewBounds="true"
+                        android:background="@color/transparent"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"/>
+
+                </FrameLayout>
+
+
+            </com.bosphere.fadingedgelayout.FadingEdgeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true">
+                <ImageView
+                    android:id="@+id/waterMark"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginEnd="30dp"
+                    android:layout_width="80dp"
+                    android:layout_height="30dp"
+                    android:background="@color/transparent"
+                    android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="20dp"
+                android:layout_alignParentBottom="true">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="300dp"
+                    android:fontFamily="@font/inter_regular"
+                    style="?rowHeaderStyle"
+                    android:maxLines="2"
+                    android:paddingEnd="20dp"
+                    android:paddingStart="20dp"
+                    android:id="@+id/videoTitle"
+                    android:textColor="@color/white"
+                    android:textSize="25sp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    />
+
+                <ImageView
+                    android:id="@+id/channelLogo"
+                    android:adjustViewBounds="true"
+                    android:layout_width="150dp"
+                    android:layout_height="100dp"
+                    android:scaleType="fitCenter"
+                    android:layout_marginBottom="20dp"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginEnd="40dp"
+                    android:background="@color/transparent"
+                    android:layout_alignParentEnd="true"/>
+
+            </RelativeLayout>
+        </RelativeLayout>
+
+</RelativeLayout>

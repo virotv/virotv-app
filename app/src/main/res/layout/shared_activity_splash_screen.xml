@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+    <ImageView
+        android:id="@+id/splashImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:adjustViewBounds="true"
+        android:gravity="center"
+        android:background="@drawable/screen_shadow"
+        android:contentDescription="@string/splash_screen_image"/>
+    <ProgressBar
+        android:id="@+id/splashScreenLoader"
+        android:layout_width="@dimen/progressbarSize"
+        android:layout_height="@dimen/progressbarSize"
+        android:indeterminate="true"
+        android:layout_centerInParent="true"
+        android:indeterminateDuration="1000"
+        style="?android:attr/progressBarStyleLarge"
+        android:indeterminateDrawable="@drawable/circular_progress"/>
+</RelativeLayout>

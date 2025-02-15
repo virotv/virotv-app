@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="100dp"
+    android:layout_gravity="center"
+    android:padding="10dp"
+    android:orientation="horizontal"
+    android:background="@color/black"
+   >
+    <Button
+        android:id="@+id/castPlayHolder"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="5dp"
+        android:textAllCaps="false"
+        android:fontFamily="@font/inter_regular"
+        android:textColor="@color/white"
+        android:text="@string/play_cast_option"
+        style="?android:attr/buttonBarButtonStyle"
+        android:drawableLeft="@drawable/baseline_cast_connected_24"/>
+
+    <Button
+        android:id="@+id/devicePlayHolder"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:textAllCaps="false"
+        android:fontFamily="@font/inter_regular"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/castPlayHolder"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/playListAddHolder"
+        android:text="@string/play_cast_device_option"
+        style="?android:attr/buttonBarButtonStyle"
+        android:drawableLeft="@drawable/baseline_play_circle_outline_24"/>
+
+
+<!--    <Button-->
+<!--        android:id="@+id/playListAddHolder"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:textAllCaps="false"-->
+<!--        android:textColor="@color/white"-->
+<!--        android:layout_marginStart="5dp"-->
+<!--        android:text="@string/play_cast_playlist_option"-->
+<!--        style="?android:attr/buttonBarButtonStyle"-->
+<!--        android:drawableLeft="@drawable/baseline_playlist_add_24"/>-->
+</LinearLayout>
+
+<!--<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:background="@color/black"
+    android:padding="10dp">
+    <LinearLayout
+        android:id="@+id/castPlayHolder"
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentStart="true"
+        android:background="#4dffffff"
+        android:layout_marginEnd="5dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/play_cast_option"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/devicePlayHolder"
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true"
+        android:background="#4dffffff"
+        android:layout_marginEnd="5dp"
+        android:layout_marginStart="5dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/play_cast_device_option"/>
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/playListAddHolder"
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentEnd="true"
+        android:background="#4dffffff">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/play_cast_playlist_option"/>
+    </LinearLayout>
+</RelativeLayout>
+-->

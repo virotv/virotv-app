@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "162510450960",
+    "project_id": "channel-fight-85f0f",
+    "storage_bucket": "channel-fight-85f0f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:162510450960:android:81fd8fd230c82346177595",
+        "android_client_info": {
+          "package_name": "com.castify"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "162510450960-edncam6vi1pbl6lu0et35qj7la1tivao.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSehEj3VXIwSx9ImFhi2XL_VfV-bBFvQs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "162510450960-edncam6vi1pbl6lu0et35qj7la1tivao.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

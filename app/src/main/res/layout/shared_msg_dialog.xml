@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialogCard"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="262dp"
+    android:minWidth="484dp"
+    android:padding="20dp"
+    app:cardBackgroundColor="#1A1C1E"
+    android:elevation="10dp"
+    app:cardCornerRadius="@dimen/carousel_radius"
+    android:layout_gravity="center"
+    android:foreground="@drawable/epg_border_focused">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp"
+        android:layout_gravity="center">
+
+        <TextView
+            android:id="@+id/dialogTitle"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_regular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="@dimen/title_font"
+            android:paddingBottom="20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+
+
+        <ScrollView
+            android:id="@+id/dialogMsgScrollView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:paddingBottom="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dialogTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/options">
+            <TextView
+                android:id="@+id/dialogMsg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:paddingBottom="10dp"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter_regular"
+                android:textAlignment="center"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                />
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/options"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/dialogMsgScrollView"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            >
+            <Button
+                android:id="@+id/dialogNo"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minWidth="120dp"
+                android:background="@drawable/epg_list_focus"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/dialog_no"
+                android:focusableInTouchMode="true"
+                android:textAllCaps="false"
+                android:textAlignment="center"
+                android:drawablePadding = "10dp"
+                android:textColor="@color/white"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="50dp"
+                style="?android:attr/buttonBarButtonStyle"
+                />
+
+            <Button
+                android:id="@+id/dialogYes"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minWidth="120dp"
+                android:background="@drawable/epg_list_focus"
+                android:clickable="true"
+                android:layout_marginEnd="50dp"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:text="@string/dialog_yes"
+                android:textAllCaps="false"
+                android:textAlignment="center"
+                android:drawablePadding = "10dp"
+                android:textColor="@color/white"
+                style="?android:attr/buttonBarButtonStyle"
+                />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

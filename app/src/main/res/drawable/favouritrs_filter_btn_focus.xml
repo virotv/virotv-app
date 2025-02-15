@@ -1,0 +1,15 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#FFFFFF"/> <!-- White background when focused -->
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#121316"/> <!-- Transparent background when not focused -->
+            <stroke android:color="@color/white_opacity_twenty" android:width="1dp"/>
+        </shape>
+    </item>
+</selector>
