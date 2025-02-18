@@ -160,7 +160,7 @@ public class Analytics {
             }
             bundle.putString(TIME, DateTime.now().toString());
             fbAnalytics.logEvent("session", bundle);
-            HttpConnect.authenticatedPostReq(sessionUrl, "session", convertBundleToJson(bundle));
+//            HttpConnect.authenticatedPostReq(sessionUrl, "session", convertBundleToJson(bundle));
         }).start();
     }
 
@@ -178,7 +178,7 @@ public class Analytics {
             }
             bundle.putString("time", DateTime.now().toString());
             fbAnalytics.logEvent("navigation", bundle);
-            HttpConnect.authenticatedPostReq(eventUrl, "session", convertBundleToJson(bundle));
+//            HttpConnect.authenticatedPostReq(eventUrl, "session", convertBundleToJson(bundle));
         }).start();
     }
 
@@ -198,7 +198,7 @@ public class Analytics {
             bundle.putString("click_name", clickEvent.name());
             bundle.putString("time", DateTime.now().toString());
             fbAnalytics.logEvent("click", bundle);
-            HttpConnect.authenticatedPostReq(eventUrl, "session", convertBundleToJson(bundle));
+//            HttpConnect.authenticatedPostReq(eventUrl, "session", convertBundleToJson(bundle));
         }).start();
     }
 
@@ -221,7 +221,7 @@ public class Analytics {
             }
             bundle.putString(TIME, DateTime.now().toString());
             fbAnalytics.logEvent("event", bundle);
-            HttpConnect.authenticatedPostReq(eventUrl, "session", convertBundleToJson(bundle));
+//            HttpConnect.authenticatedPostReq(eventUrl, "session", convertBundleToJson(bundle));
         }).start();
     }
 

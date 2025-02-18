@@ -170,7 +170,7 @@ public class PlayerVideos extends RowsSupportFragment {
             if (item instanceof VideoCard) {
                 new AppAnalytics( GlobalVars.CAROUSEL_CLICK, (VideoCard)item,  pageModel).start();
 //                ((TVPlayerActivity) requireContext()).playVideo((VideoCard)item);
-                PlayerUtils.sendVideoEnd( GlobalVars.reasonVideoEnd.SELECT_DIFF_VIDEO, TVPlayerActivity.player.getCurrentPosition(), TVPlayerActivity.player.getDuration(), TVPlayerActivity.videoPlaying, pageModel);
+//                PlayerUtils.sendVideoEnd( GlobalVars.reasonVideoEnd.SELECT_DIFF_VIDEO, TVPlayerActivity.player.getCurrentPosition(), TVPlayerActivity.player.getDuration(), TVPlayerActivity.videoPlaying, pageModel);
             }
         }
     }
@@ -183,7 +183,7 @@ public class PlayerVideos extends RowsSupportFragment {
                     if (!(item instanceof VideoCard)) {
                         return;
                     }
-                    TVPlayerActivity.isScrolling = true;
+//                    TVPlayerActivity.isScrolling = true;
 //                    func.run();
                     itemViewHolder.view.setOnKeyListener((view, keyCode, keyEvent) -> {
                         if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {

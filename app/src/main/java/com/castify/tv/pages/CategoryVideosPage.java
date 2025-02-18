@@ -23,6 +23,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.castify.R;
 import com.castify.shared.models.Analytics;
+import com.castify.shared.models.Category;
 import com.castify.shared.models.PlayList;
 import com.castify.shared.utils.AppAnalytics;
 import com.castify.shared.utils.DataOrganizer;
@@ -36,11 +37,11 @@ import java.util.Objects;
 
 public class CategoryVideosPage extends Fragment  {
     public FrameLayout catVideos;
-    PlayList selectedCategory;
+    Category selectedCategory;
     TextView categoryTitle;
     public ImageView bgImage;
     public CategoryVideosPage() {}
-    public void initVars(PlayList selectedCategory) {
+    public void initVars(Category selectedCategory) {
         this.selectedCategory = selectedCategory;
     }
     public static CategoryVideosPage newInstance() {
@@ -98,34 +99,36 @@ public class CategoryVideosPage extends Fragment  {
     }
 
     public void loadCategoryVideos() {
-        List<PlayList> playLists = DataOrganizer.getCategoryPlaylists(this.selectedCategory);
-        if (playLists != null) {
-            List<PlayList> cleanedCategories = new ArrayList<>();
-            for (PlayList playList : playLists) {
-                try {
-                    if (playList.getItemIds() == null || playList.getItemIds().length == 0) {
-                        continue;
-                    }
-                    cleanedCategories.add(playList);
-                } catch (Exception e) {
-                    GlobalFuncs.logError(true, Objects.requireNonNull(new Object() {
-                    }.getClass().getEnclosingMethod()), e);
-                }
-            }
-            if (cleanedCategories.isEmpty()) {
-                return;
-            }
-            catVideos.setVisibility(View.VISIBLE);
-            FragmentManager fragmentManager = this.getParentFragmentManager();
-            FragmentTransaction ft = Objects.requireNonNull(fragmentManager).beginTransaction();
-            CategoryVideos cv = CategoryVideos.newInstance();
-            Bundle bundle = new Bundle();
-            bundle.putString("title", "CategoryVideos".toLowerCase());
-            cv.setArguments(bundle);
-            cv.initVars( this, selectedCategory);
-            ft.replace(R.id.catVideos, cv);
-            ft.commit();
-            showPageProgressLoader(((TVHome) requireActivity()), false);
-        }
+        catVideos.setVisibility(View.VISIBLE);
+        FragmentManager fragmentManager = this.getParentFragmentManager();
+        FragmentTransaction ft = Objects.requireNonNull(fragmentManager).beginTransaction();
+        CategoryVideos cv = CategoryVideos.newInstance();
+        Bundle bundle = new Bundle();
+        bundle.putString("title", "CategoryVideos".toLowerCase());
+        cv.setArguments(bundle);
+        cv.initVars( this, selectedCategory);
+        ft.replace(R.id.catVideos, cv);
+        ft.commit();
+        showPageProgressLoader(((TVHome) requireActivity()), false);
+
+//        List<PlayList> playLists = DataOrganizer.getCategoryPlaylists(this.selectedCategory);
+//        if (playLists != null) {
+//            List<PlayList> cleanedCategories = new ArrayList<>();
+//            for (PlayList playList : playLists) {
+//                try {
+//                    if (playList.getItemIds() == null || playList.getItemIds().length == 0) {
+//                        continue;
+//                    }
+//                    cleanedCategories.add(playList);
+//                } catch (Exception e) {
+//                    GlobalFuncs.logError(true, Objects.requireNonNull(new Object() {
+//                    }.getClass().getEnclosingMethod()), e);
+//                }
+//            }
+//            if (cleanedCategories.isEmpty()) {
+//                return;
+//            }
+//
+//        }
     }
 }

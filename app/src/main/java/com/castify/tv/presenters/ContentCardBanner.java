@@ -67,7 +67,7 @@ public class ContentCardBanner extends Presenter {
         view.setAlpha(1.0f);
         CustomViewHolder viewHolder = new CustomViewHolder(view);
         initViews(view, viewHolder);
-        if (viewHolder.playerView != null ) {
+        if (viewHolder.playerView != null && playPreview) {
             initializePlayer(viewHolder);
         }
         view.setOnFocusChangeListener((view1, hasFocus) -> {

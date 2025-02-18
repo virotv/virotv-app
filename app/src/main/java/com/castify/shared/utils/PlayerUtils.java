@@ -107,7 +107,7 @@ public class PlayerUtils {
         }
 
         // configure to use hls if video is hls
-        if (videoCard.isUse_hls() || videoCard.getStreamURL().endsWith("m3u8".toLowerCase()) || tryWithHls) {
+        if (videoCard.isUse_hls() || videoCard.getStreamURL() != null && videoCard.getStreamURL().endsWith("m3u8".toLowerCase()) || tryWithHls) {
             mediaItem = mediaItem.buildUpon().setMimeType(MimeTypes.APPLICATION_M3U8).build();
         }
         return mediaItem;

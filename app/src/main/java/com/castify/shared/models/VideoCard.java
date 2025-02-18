@@ -5,22 +5,29 @@ import android.os.Parcelable;
 
 import com.castify.shared.utils.GlobalFuncs;
 import com.google.gson.JsonObject;
+import com.google.gson.annotations.SerializedName;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class VideoCard implements Parcelable {
-    private String category;
-    private boolean detailedCarousel;
+    @SerializedName("video_id")
     private String id;
     private String title;
+    private int duration;
+    private int views;
+    private String url;
     private String description;
     private String thumbnail;
+    private String published_at;
+
+
+    private String category;
+    private boolean detailedCarousel;
     private String streamURL;
     private String videoQuality;
     private String audioQuality;
     private boolean is_live_streaming;
-    private String views;
     private String likes;
     private long currentPlayPosition = 0;
     private long cwPos;
@@ -176,12 +183,36 @@ public class VideoCard implements Parcelable {
         this.is_live_streaming = is_live_streaming;
     }
 
-    public String getViews() {
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+
+    public int getViews() {
         return views;
     }
 
-    public void setViews(String views) {
+    public void setViews(int views) {
         this.views = views;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public String getPublished_at() {
+        return published_at;
+    }
+
+    public void setPublished_at(String published_at) {
+        this.published_at = published_at;
     }
 
     public String getLikes() {
@@ -358,7 +389,7 @@ public class VideoCard implements Parcelable {
         videoQuality = in.readString();
         audioQuality = in.readString();
         is_live_streaming = (in.readInt() == 1);
-        views = in.readString();
+        views = in.readInt();
         likes = in.readString();
         videoDuration = in.readString();
 //        captions = (List<VideoCaptions>) in.readValue(VideoCaptions.class.getClassLoader());
@@ -397,7 +428,7 @@ public class VideoCard implements Parcelable {
         parcel.writeString(videoQuality);
         parcel.writeString(audioQuality);
         parcel.writeInt(is_live_streaming ? 1 : 0);
-        parcel.writeString(views);
+        parcel.writeInt(views);
         parcel.writeString(likes);
         parcel.writeString(videoDuration);
         parcel.writeList(captions);

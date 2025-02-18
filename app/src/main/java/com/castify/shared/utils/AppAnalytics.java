@@ -53,10 +53,10 @@ public class AppAnalytics extends Thread {
     public void run() {
         try {
             // generate timestamp at once for all macros
-            trackVideoEvents(videoCard, pageModel);
-            sendUrlSessionEvent();
+//            trackVideoEvents(videoCard, pageModel);
+//            sendUrlSessionEvent();
 //            sendUrlEvent();
-            sendUrlVideoEvent();
+//            sendUrlVideoEvent();
         }  catch (Exception e) {
             GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
         }

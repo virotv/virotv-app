@@ -4,6 +4,7 @@ import com.castify.shared.utils.GlobalVars;
 import com.google.gson.JsonObject;
 
 import java.io.Serializable;
+import java.util.List;
 
 public class PlayList implements Serializable {
     private String entity_id;
@@ -29,6 +30,7 @@ public class PlayList implements Serializable {
     private String[] children_category_ids;
     private transient JsonObject restrictions;
     private transient JsonObject graphic;
+    private List<VideoCard> videos;
 
     public String[] getPage_type_ids() {
         return page_type_ids;
@@ -214,5 +216,13 @@ public class PlayList implements Serializable {
 
     public void setFeature_client(String feature_client) {
         this.feature_client = feature_client;
+    }
+
+    public List<VideoCard> getVideos() {
+        return videos;
+    }
+
+    public void setVideos(List<VideoCard> videos) {
+        this.videos = videos;
     }
 }

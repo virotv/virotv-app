@@ -42,20 +42,14 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="@+id/playerMsgGuideline"/>
-
-            <androidx.media3.ui.PlayerView
-                android:id="@+id/mobile_player_view"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:background="@color/transparent"
-                app:controller_layout_id="@layout/mobi_player_controls"
-                app:show_timeout="5000"
-                app:animation_enabled="false"
+            <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+                android:id="@+id/youtube_player_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:ad_marker_color="@color/transparent"
                 />
 
             <androidx.constraintlayout.widget.ConstraintLayout

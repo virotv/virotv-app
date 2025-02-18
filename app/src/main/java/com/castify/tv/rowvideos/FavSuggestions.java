@@ -2,11 +2,8 @@
 
 package com.castify.tv.rowvideos;
 
-import static com.castify.shared.utils.GlobalVars.allVideos;
-
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
 import android.view.ViewGroup;
 
 import androidx.leanback.R;
@@ -29,6 +26,7 @@ import com.castify.shared.models.Analytics;
 import com.castify.shared.models.PlayList;
 import com.castify.shared.models.VideoCard;
 import com.castify.shared.utils.GlobalFuncs;
+import com.castify.shared.utils.GlobalVars;
 import com.castify.tv.activities.TVHome;
 import com.castify.tv.pages.FavouritesPage;
 import com.castify.tv.presenters.CustomRowHeaderPresenter;
@@ -36,6 +34,7 @@ import com.castify.tv.presenters.ContentCardDefault;
 import com.castify.tv.utils.FragmentViewModel;
 import com.castify.tv.utils.TVUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -44,6 +43,7 @@ public class FavSuggestions extends RowsSupportFragment {
     int selectedPos;
     private FragmentViewModel viewModel;
     FavouritesPage fp;
+    public List<VideoCard> allVideos =  new ArrayList<>();
     OnClickListener onClickListener;
     public FavSuggestions() {}
     public void initVars(FavouritesPage favouritesPage) {
@@ -92,11 +92,12 @@ public class FavSuggestions extends RowsSupportFragment {
     private void loadRows() {
        try {
            mAdapter.clear();
+           List<VideoCard> videoCards = GlobalFuncs.getAllVideos();
            PlayList playList = new PlayList();
            playList.setName("Suggestions");
            HeaderItem cardPresenterHeader = new HeaderItem(1, playList.getName());
            ArrayObjectAdapter cardRowAdapter = new ArrayObjectAdapter(new ContentCardDefault( -1, -1, true, false));
-           List<VideoCard> videoCards = allVideos;
+
            if (videoCards.size() >= 30) {
                videoCards = videoCards.subList(0, 30);
            }

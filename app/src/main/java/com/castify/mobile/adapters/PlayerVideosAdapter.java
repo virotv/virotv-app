@@ -124,9 +124,9 @@ public class PlayerVideosAdapter extends RecyclerView.Adapter<PlayerVideosAdapte
         @OptIn(markerClass = UnstableApi.class) @Override
         public void onClick(View v) {
             videoClickLister.OnClickVideoLister(getAbsoluteAdapterPosition(), v, videoCards.get(getAbsoluteAdapterPosition()));
-            if(MobiPlayVideo.isAdPlaying){
-                return;
-            }
+//            if(MobiPlayVideo.isAdPlaying){
+//                return;
+//            }
             selectedVideo = getAdapterPosition();
             notifyDataSetChanged();
         }

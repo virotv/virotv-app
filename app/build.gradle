@@ -194,7 +194,7 @@ dependencies {
 
     implementation 'androidx.viewpager2:viewpager2:1.0.0'
     implementation 'com.pierfrancescosoffritti.androidyoutubeplayer:core:12.1.1'
-
+    implementation 'com.pierfrancescosoffritti.androidyoutubeplayer:custom-ui:12.1.1'
 }
 
 apply plugin: 'com.google.gms.google-services'

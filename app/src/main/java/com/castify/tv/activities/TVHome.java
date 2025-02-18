@@ -89,13 +89,9 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
             initUserCentrics();
             
 //            Change to RTL if true
-            GlobalFuncs.changeToTRL(this);
             GlobalVars.menuGraphics = Graphics.getMenuGraphics(GlobalVars.menuBar);
             buildMenuItems();
-            TVUtils.homeScreenChannels(this);
-            TVUtils.playDeepLinkedVideo(this);
             fragmentManager.addOnBackStackChangedListener(() -> {
-                // Get the currently visible fragment
                 List<Fragment> fragments = fragmentManager.getFragments();
                 for (Fragment fragment : fragments) {
                     try {
@@ -215,13 +211,8 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
      */
     void initMainActivityViews() {
         main_layout = findViewById(R.id.main_layout);
-//        menuSearch = findViewById(R.id.menuSearch);
         homeRootLayout = findViewById(R.id.homeRootLayout);
         bgShadow = findViewById(R.id.bgShadow);
-
-        if (!GlobalVars.showMenu) {
-            return;
-        }
 
         pageProgressBar = findViewById(R.id.pageProgressBar);
         menuBarPanel = findViewById(R.id.menuBarPanel);
@@ -240,31 +231,19 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
      */
     private void buildMenuItems() {
         try {
-            if (!GlobalVars.showMenu) {
-                return; // Do not build menu items if the menu is not supposed to be shown
-            }
-
-            if (GlobalVars.allVideos.size() > 10) {
+            if (!GlobalVars.homePlaylists.isEmpty() ) {
                 pages.add( "Search");
             }
 
             pages.add("Home");
+            pages.add( "Categories");
 
-            for (PageModel pageModel : GlobalVars.allPages) { // Iterate through all available pages
-                if (pageModel.getPage_title() == null || pageModel.getPage_title().isEmpty()) {
-                    continue;
-                }
-                if (pageModel.getPage_client_class().equals("multiCategories")) {
-                    pages.add( "Categories");
-                }
-            }
-
-            for (VideoCard videoCard : GlobalVars.allVideos) {
-                if (videoCard.isIs_live_streaming()) {
-                    pages.add( "Live");
-                    break;
-                }
-            }
+//            for (VideoCard videoCard : GlobalVars.allVideos) {
+//                if (videoCard.isIs_live_streaming()) {
+//                    pages.add( "Live");
+//                    break;
+//                }
+//            }
 
             pages.add( "Favourites");
             pages.add( "Settings");
@@ -273,7 +252,6 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
             menuItemsRV.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             menuListAdapter = new MenuListAdapter(this,  pages, this, this);
             menuItemsRV.setAdapter(menuListAdapter);
-
         } catch (Exception e) {
             GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e ); // Log any errors
         }
@@ -412,6 +390,7 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
 
                 ft.commit(); // Commit the transaction
             }
+//            new Handler().postDelayed(()->menuItemsRV.getChildAt(0).requestFocus(), 100);
         } catch (Exception e) {
             GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e ); // Log any errors
         }

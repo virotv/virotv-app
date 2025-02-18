@@ -1,6 +1,7 @@
 package com.castify.tv.pages;
 
 import static com.castify.shared.utils.GlobalFuncs.showPageProgressLoader;
+import static com.castify.shared.utils.GlobalVars.playList;
 
 import android.os.Bundle;
 import android.os.Handler;
@@ -22,6 +23,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.castify.R;
 import com.castify.shared.models.Analytics;
+import com.castify.shared.models.Category;
 import com.castify.shared.models.PageItem;
 import com.castify.shared.models.PageModel;
 import com.castify.shared.models.PlayList;
@@ -67,28 +69,10 @@ public class TVCategoryPage extends Fragment  {
 
 
     public void loadCategories() {
-        List<PlayList> allCategories = DataOrganizer.getAllCategories();
-        if (allCategories != null) {
-            List<PlayList> categories = new ArrayList<>();
-            for (PlayList playList : allCategories) {
-                try {
-                    if (playList.getPlaylist_ids() == null || playList.getPlaylist_ids().length == 0 || playList.getName() == null ||  playList.getName().isEmpty()) {
-                        continue;
-                    }
-                    playList.setBgImage(R.drawable.carousel_category_default);
-                    categories.add(playList);
-                } catch (Exception e) {
-                    GlobalFuncs.logError(true, Objects.requireNonNull(new Object() {
-                    }.getClass().getEnclosingMethod()), e);
-                }
-            }
-            if (categories.isEmpty()) {
-                return;
-            }
+        if (GlobalVars.categories != null) {
             FragmentManager fragmentManager = this.getParentFragmentManager();
             FragmentTransaction ft = Objects.requireNonNull(fragmentManager).beginTransaction();
             Categories ct = Categories.newInstance();
-            ct.initVars(categories);
             ft.replace(R.id.categories, ct);
             ft.commit();
             showPageProgressLoader(((TVHome) requireActivity()), false);

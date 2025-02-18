@@ -287,11 +287,11 @@ public class ApplovinSDK {
 
             @OptIn(markerClass = UnstableApi.class) @Override
             public void onAdLoaded(MaxAd maxAd) {
-                if (!MobiPlayVideo.isAdPlaying) {
-                    maxBannerAdHolder.setAlpha(0f);
-                    maxBannerAdHolder.setVisibility(View.VISIBLE);
-                    maxBannerAdHolder.animate().alpha(1f).setDuration(1000).setListener(null);
-                }
+//                if (!MobiPlayVideo.isAdPlaying) {
+//                    maxBannerAdHolder.setAlpha(0f);
+//                    maxBannerAdHolder.setVisibility(View.VISIBLE);
+//                    maxBannerAdHolder.animate().alpha(1f).setDuration(1000).setListener(null);
+//                }
             }
 
             @Override

@@ -2,7 +2,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/slidingLayout"
+    android:id="@+id/controlsContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="bottom"
@@ -132,20 +132,20 @@
                app:layout_constraintTop_toTopOf="parent"
                app:layout_constraintBottom_toBottomOf="parent">
                <ImageButton
-                   android:id="@+id/exo_play"
+                   android:id="@+id/playBtn"
                    style="@style/ExoMediaButton.Play"
                    app:layout_constraintStart_toStartOf="parent"
                    app:layout_constraintEnd_toEndOf="parent"
                    app:layout_constraintTop_toTopOf="parent"
                    app:layout_constraintBottom_toBottomOf="parent"/>
 
-               <ImageButton
-                   android:id="@+id/exo_play_pause"
-                   style="@style/ExoMediaButton.Pause"
-                   app:layout_constraintStart_toStartOf="parent"
-                   app:layout_constraintEnd_toEndOf="parent"
-                   app:layout_constraintTop_toTopOf="parent"
-                   app:layout_constraintBottom_toBottomOf="parent"/>
+<!--               <ImageButton-->
+<!--                   android:id="@+id/pauseBtn"-->
+<!--                   style="@style/ExoMediaButton.Pause"-->
+<!--                   app:layout_constraintStart_toStartOf="parent"-->
+<!--                   app:layout_constraintEnd_toEndOf="parent"-->
+<!--                   app:layout_constraintTop_toTopOf="parent"-->
+<!--                   app:layout_constraintBottom_toBottomOf="parent"/>-->
 
 <!--               <ImageButton-->
 <!--                   android:id="@+id/rewindBtn"-->
@@ -243,92 +243,6 @@
                 android:paddingEnd="5dp"
                 android:paddingStart="5dp"
                 android:paddingBottom="5dp">
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_alignParentStart="true">
-                    <LinearLayout
-                        android:id="@+id/videoTimingContainer"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-x§
-                        <!--            Show video time coverage-->
-                        <TextView
-                            android:id="@+id/exo_position"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="?rowHeaderStyle"
-                            android:fontFamily="@font/inter_regular"
-                            android:text="@string/_00_00_00"
-                            android:textStyle="normal"
-                            android:paddingStart="4dp"
-                            android:paddingEnd="4dp"
-                            android:includeFontPadding="false"
-                            android:textColor="@android:color/white"
-                            />
-
-                        <!--            Show video time coverage-->
-                        <TextView
-                            android:id="@+id/slash"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="?rowHeaderStyle"
-                            android:fontFamily="@font/inter_regular"
-                            android:paddingStart="4dp"
-                            android:text="@string/slash"
-                            android:paddingEnd="4dp"
-                            android:textStyle="normal"
-                            android:includeFontPadding="false"
-                            android:textColor="@android:color/white"
-                            />
-
-                        <!--            Show video time total duration-->
-                        <TextView
-                            android:id="@+id/exo_duration"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="?rowHeaderStyle"
-                            android:fontFamily="@font/inter_regular"
-                            android:textStyle="normal"
-                            android:paddingStart="4dp"
-                            android:paddingEnd="4dp"
-                            android:includeFontPadding="false"
-                            android:textColor="@color/white"
-                            />
-                    </LinearLayout>
-                    <LinearLayout
-                        android:id="@+id/liveVideoView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="0dp"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="?rowHeaderStyle"
-                            android:fontFamily="@font/inter_regular"
-                            android:textStyle="normal"
-                            android:text="@string/live"
-                            android:textSize="17sp"
-                            android:includeFontPadding="false"
-                            android:textColor="@color/white"
-                            />
-                        <ImageView
-                            android:adjustViewBounds="true"
-                            android:layout_marginTop="3dp"
-                            android:paddingStart="5dp"
-                            android:paddingEnd="0dp"
-                            android:layout_width="15dp"
-                            android:layout_height="15dp"
-                            android:scaleType="centerInside"
-                            android:src="@mipmap/circle_red"/>
-                    </LinearLayout>
-
-                </LinearLayout>
                 <ImageButton
                     android:layout_alignParentEnd="true"
                     android:id="@+id/fullScreenControl"
@@ -340,10 +254,16 @@ x§
                     android:contentDescription="@string/full_screen_btn_image" />
             </RelativeLayout>
 
-            <androidx.media3.ui.DefaultTimeBar
-                android:id="@+id/exo_progress"
+            <com.pierfrancescosoffritti.androidyoutubeplayer.core.customui.views.YouTubePlayerSeekBar
+                android:id="@+id/seekbar"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                app:fontSize="12sp"
+                app:color="#FF0000" />
+<!--            <androidx.media3.ui.DefaultTimeBar-->
+<!--                android:id="@+id/exo_progress"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"/>-->
 
         </LinearLayout>
 

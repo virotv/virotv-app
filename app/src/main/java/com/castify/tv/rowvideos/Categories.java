@@ -2,6 +2,9 @@
 
 package com.castify.tv.rowvideos;
 
+import static com.castify.shared.utils.GlobalVars.feed_error;
+import static com.castify.shared.utils.GlobalVars.homePlaylists;
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.KeyEvent;
@@ -21,14 +24,21 @@ import androidx.leanback.widget.RowPresenter;
 import androidx.leanback.widget.VerticalGridView;
 
 import com.castify.shared.models.Analytics;
+import com.castify.shared.models.Category;
 import com.castify.shared.models.PlayList;
+import com.castify.shared.models.VideoCard;
 import com.castify.shared.utils.GlobalFuncs;
+import com.castify.shared.utils.GlobalVars;
+import com.castify.shared.utils.HttpConnect;
 import com.castify.tv.activities.TVHome;
 import com.castify.tv.pages.CategoryVideosPage;
 import com.castify.tv.pages.TVSearchPage;
 import com.castify.tv.presenters.ContentCardCategory;
 import com.castify.tv.presenters.CustomVerticalGridPresenter;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
+import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Objects;
 
@@ -37,14 +47,13 @@ public class Categories extends VerticalGridSupportFragment {
     private final String TAG = Categories.class.getSimpleName();
     private ArrayObjectAdapter mAdapter;
     TVSearchPage tvSearchPage;
-    List<PlayList> categories;
     public static int clickedItemPos;
     VerticalGridView gridView;
 
     public Categories() {}
 
     public void initVars(List<PlayList> categories) {
-        this.categories = categories;
+
     }
 
     public static Categories newInstance() {
@@ -90,11 +99,12 @@ public class Categories extends VerticalGridSupportFragment {
     private void loadRows() {
        try {
            int index = 0;
-           for (PlayList category  : categories) {
-               mAdapter.add(index++, category);
+           for (Category category  : GlobalVars.categories) {
+               if(category.isHasVideos()) {
+                   mAdapter.add(index++, category);
+               }
            }
            setSelectedPosition(clickedItemPos);
-//           gridView.requestFocus();
        }  catch (Exception e) {
            GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
        }
@@ -112,21 +122,11 @@ public class Categories extends VerticalGridSupportFragment {
         public void onItemClicked(Presenter.ViewHolder itemViewHolder, Object item,
                                   RowPresenter.ViewHolder rowViewHolder, Row row) {
            try {
-               if (item instanceof PlayList) {
+               if (item instanceof Category) {
                    clickedItemPos = mAdapter.indexOf(item);
                    CategoryVideos.clickedItemPos = 0;
-                   PlayList selectedCategory = (PlayList)item;
-                   FragmentManager fm = getParentFragmentManager();
-                   CategoryVideosPage cv = CategoryVideosPage.newInstance();
-                   Bundle bundle = new Bundle();
-                   bundle.putString("title", "CategoryVideosPage".toLowerCase());
-                   cv.setArguments(bundle);
-                   cv.initVars(selectedCategory);
-                   fm.beginTransaction()
-                           .replace(com.castify.R.id.main_layout, cv)
-                           .addToBackStack(null)
-                           .commit();
-                   Analytics.click(Analytics.ClickEvents.CLICK_CAROUSEL, Analytics.NavEvents.PAGE_CATEGORIES);
+                   getCategoryVideos((Category) item);
+                      Analytics.click(Analytics.ClickEvents.CLICK_CAROUSEL, Analytics.NavEvents.PAGE_CATEGORIES);
                }
            } catch (Exception e) {
                GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
@@ -165,5 +165,23 @@ public class Categories extends VerticalGridSupportFragment {
             }
         }
 
+    }
+
+    private  void  getCategoryVideos(Category category) {
+        try {
+            FragmentManager fm = getParentFragmentManager();
+            CategoryVideosPage cv = CategoryVideosPage.newInstance();
+            Bundle bundle = new Bundle();
+            bundle.putString("title", "CategoryVideosPage".toLowerCase());
+            cv.setArguments(bundle);
+            cv.initVars(category);
+            fm.beginTransaction()
+                    .replace(com.castify.R.id.main_layout, cv)
+                    .addToBackStack(null)
+                    .commit();
+        } catch (Exception e) {
+            GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
+            }.getClass().getEnclosingMethod()), e);
+        }
     }
 }

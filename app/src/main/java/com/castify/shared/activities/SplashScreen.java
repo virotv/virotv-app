@@ -33,11 +33,10 @@ import com.castify.mobile.activities.MobiHome;
 import com.castify.mobile.utils.AppOpenManager;
 import com.castify.mobile.utils.MobileUtils;
 import com.castify.shared.models.Analytics;
-import com.castify.shared.models.ManifestModel;
-import com.castify.shared.models.RawFeedInfo;
+import com.castify.shared.models.Category;
+import com.castify.shared.models.PlayList;
 import com.castify.shared.models.plugins.ApplovinModel;
 import com.castify.shared.utils.AppAnalytics;
-import com.castify.shared.utils.AppService;
 import com.castify.shared.utils.DataOrganizer;
 import com.castify.shared.utils.GlobalFuncs;
 import com.castify.shared.utils.GlobalVars;
@@ -56,6 +55,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.reflect.TypeToken;
 import com.imagekit.android.ImageKit;
 import com.imagekit.android.entity.TransformationPosition;
 import com.imagekit.android.entity.UploadPolicy;
@@ -64,12 +64,11 @@ import com.usercentrics.sdk.UsercentricsOptions;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.Random;
 
 public class SplashScreen extends FragmentActivity  {
 
@@ -181,74 +180,35 @@ public class SplashScreen extends FragmentActivity  {
         @SuppressLint("SimpleDateFormat")
         @Override
         protected Integer  doInBackground(Void... voids) {
-
-            String feedURL;
-            if (GlobalFuncs.isAmazonTV(splashScreenCtxt) || GlobalFuncs.isKindle()) {
-                feedURL = AMAZON_TV_FEED;
-            } else {
-                if (GlobalFuncs.isATVDevice(splashScreenCtxt)) {
-                    feedURL = ANDROID_TV_FEED;
-                } else {
-                    feedURL = MOBILE_FEED;
-                }
-            }
-            if (!feedURL.contains("http")) {
-                feedURL = ANDROID_TV_FEED;
-            }
-
-            //support new feed with the manifest
-            GlobalFuncs.extractMacros(splashScreenCtxt);
-            feedURL = GlobalFuncs.setConstantMacros(feedURL);
-            feedURL = GlobalFuncs.setMacros(feedURL, null, null, null);
-            JsonObject resData;
-
+            String homeData = "https://pixen.b-cdn.net/home.json";
             try {
-                if (!feedURL.contains("https")) {
-                    invalidFeedError(splashScreenCtxt, splashScreenCtxt::finish, ()-> GlobalFuncs.restartApp(splashScreenCtxt));
-                    return not_a_valid_feed;
-                }
-                resData = HttpConnect.getReq(feedURL, splashScreenCtxt);
-                if (resData != null && resData.has("finalClickUrl")) {
-                    logicData = resData;
-                    GlobalFuncs.setLogicData(); // maps the logic response data to different classes
-                    RawFeedInfo rawFeedInfo = splashScreenCtxt.gson.fromJson(String.valueOf(resData), RawFeedInfo.class);
-
-                    if (!GlobalFuncs.checkString(rawFeedInfo.getfinalClickUrl()).isEmpty()) {
-                        GlobalVars.rawFeedInfo = rawFeedInfo;
-                        JsonObject feedInfoObj;
-                        try {
-                            feedInfoObj = HttpConnect.getReq(rawFeedInfo.getfinalClickUrl(), splashScreenCtxt);
-                            if (feedInfoObj != null) {
-                                ManifestModel feedInfo = splashScreenCtxt.gson.fromJson(GlobalFuncs.cleanString(String.valueOf(feedInfoObj)), ManifestModel.class);
-                                if (!GlobalFuncs.checkString(feedInfo.getContent_feed_url()).isEmpty()) {
-                                    Random r = new Random();
-                                    int n = r.nextInt();
-                                    String hexadecimal = Integer.toHexString(n);
-                                    sessionId = new Date().getTime() + "." + hexadecimal ;
-                                    FirebaseInstallations.getInstance().getId()
-                                            .addOnCompleteListener(task -> {
-                                                if (task.isSuccessful()) {
-                                                    String deviceId = task.getResult();
-                                                    deviceData.setDeviceId(deviceId);
-                                                }
-                                            });
-                                    manifestModel = feedInfo;
-                                    Analytics.sendSession(splashScreenCtxt);
-                                    // send app launch
-                                    GlobalFuncs.buildConstantMacros();
-                                    beaconModel = DataOrganizer.getBeaconModel();
-                                    getChannelSetting();
-                                }
-                            }
-                        } catch (Exception e) {
-                            GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
-            }.getClass().getEnclosingMethod()), e);                        }
-                    }
+                String resData = HttpConnect.getReqStr(homeData, splashScreenCtxt);
+                if (resData != null ) {
+                    Gson gson = new Gson();
+                    Type listType = new TypeToken<List<PlayList>>() {}.getType();
+                    homePlaylists = gson.fromJson(resData, listType);
                 }
             } catch (Exception e) {
                 GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
-            }.getClass().getEnclosingMethod()), e);
+                }.getClass().getEnclosingMethod()), e);
                 return feed_error;
+            }
+
+
+            String categoriesData = "https://pixen.b-cdn.net/pixen_categories.json";
+            if (categories.isEmpty()) {
+                try {
+                    String resData = HttpConnect.getReqStr(categoriesData, splashScreenCtxt);
+                    if (resData != null ) {
+                        Gson gson = new Gson();
+                        Type listType = new TypeToken<List<Category>>() {}.getType();
+                        categories = gson.fromJson(resData, listType);
+                    }
+                } catch (Exception e) {
+                    GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
+                    }.getClass().getEnclosingMethod()), e);
+                    return feed_error;
+                }
             }
             return feed_ok;
         }
@@ -258,17 +218,36 @@ public class SplashScreen extends FragmentActivity  {
         @Override
         protected void onPostExecute(Integer val) {
             super.onPostExecute(val);
-            switch (val) {
-                case not_a_valid_feed:
-                    invalidFeedError(splashScreenCtxt, splashScreenCtxt::finish, ()-> GlobalFuncs.restartApp(splashScreenCtxt));
-                    break;
-                case  feed_error:
-                    feedGenError(splashScreenCtxt, splashScreenCtxt::finish, ()-> GlobalFuncs.restartApp(splashScreenCtxt));
-                    break;
-                case feed_ok:
-                    new FetchVideoData(splashScreenCtxt).execute();
-                    break;
+            try {
+                Intent mainIntent = new Intent(splashScreenCtxt, MobiHome.class);
+                if (GlobalFuncs.isATVDevice(splashScreenCtxt)) {
+                    mainIntent = new Intent(splashScreenCtxt, TVHome.class);
+                }
+                Bundle bundle = new Bundle();
+//                bundle.putParcelable(deepLinkVideo, GlobalFuncs.getVideo(deepLinkVideoId));
+                mainIntent.putExtras(bundle);
+                mainIntent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                hasHomeScreen = true;
+                splashScreenCtxt.startActivity(mainIntent);
+                splashScreenCtxt.finish();
+                splashScreenCtxt.finish();
+            } catch (Exception e) {
+                GlobalFuncs.logError(true, Objects.requireNonNull(new Object() {
+                }.getClass().getEnclosingMethod()), e);
+                genError(splashScreenCtxt, null, splashScreenCtxt::finish);
             }
+
+//            switch (val) {
+//                case not_a_valid_feed:
+//                    invalidFeedError(splashScreenCtxt, splashScreenCtxt::finish, ()-> GlobalFuncs.restartApp(splashScreenCtxt));
+//                    break;
+//                case  feed_error:
+//                    feedGenError(splashScreenCtxt, splashScreenCtxt::finish, ()-> GlobalFuncs.restartApp(splashScreenCtxt));
+//                    break;
+//                case feed_ok:
+//                    new FetchVideoData(splashScreenCtxt).execute();
+//                    break;
+//            }
 
         }
 
@@ -410,10 +389,10 @@ public class SplashScreen extends FragmentActivity  {
             }
             DataOrganizer.organizeData();
             GlobalFuncs.buildConstantMacros();
-            isLTR = TextUtilsCompat.getLayoutDirectionFromLocale(Locale.getDefault()) == ViewCompat.LAYOUT_DIRECTION_LTR ;
-            if (graphics != null && graphics.isRtl()) {
-                isLTR = false;
-            }
+//            isLTR = TextUtilsCompat.getLayoutDirectionFromLocale(Locale.getDefault()) == ViewCompat.LAYOUT_DIRECTION_LTR ;
+//            if (graphics != null && graphics.isRtl()) {
+//                isLTR = false;
+//            }
 
             // Get deep linking in android uri
             String deepLinkVideoId = null;

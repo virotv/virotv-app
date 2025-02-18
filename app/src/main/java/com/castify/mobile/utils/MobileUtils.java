@@ -71,10 +71,10 @@ public class MobileUtils {
 //            bundle.putParcelable(GlobalVars.currentPageModelTag,  pageModel); // parse the page model to the video player page
             if (  pageModel != null) {
                 bundle.putInt(GlobalVars.currentPageModelTag, pageModel.getPage_type_id()); // parse the page model to the video player page
-                MobiPlayVideo.muPageId = playList != null ? pageModel.getPage_id() : -1;
+//                MobiPlayVideo.muPageId = playList != null ? pageModel.getPage_id() : -1;
             }
-            MobiPlayVideo.muVideoId = selectedVideoCard.getId();
-            MobiPlayVideo.muPlaylistId = playList != null ? playList.getEntity_id() : "";
+//            MobiPlayVideo.muVideoId = selectedVideoCard.getId();
+//            MobiPlayVideo.muPlaylistId = playList != null ? playList.getEntity_id() : "";
             playVideoIntent.putExtras(bundle);
             context.startActivity(playVideoIntent);
         } catch (Exception e) {

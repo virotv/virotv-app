@@ -40,7 +40,7 @@ public class OnSwipeTouchListener implements OnTouchListener {
 
         @Override
         public boolean onDoubleTap(MotionEvent e) {
-            mobiPlayVideo.fastForwardRewind(isFastForward);
+//            mobiPlayVideo.fastForwardRewind(isFastForward);
             return super.onDoubleTap(e);
         }
 

@@ -6,6 +6,7 @@
     import com.castify.shared.models.AdModel;
     import com.castify.shared.models.AppGraphics;
     import com.castify.shared.models.BeaconModel;
+    import com.castify.shared.models.Category;
     import com.castify.shared.models.ChannelInfo;
     import com.castify.shared.models.DeviceData;
     import com.castify.shared.models.GeoData;
@@ -55,6 +56,10 @@
     /**
      * Objects
      */
+    public  static Map<String, List<VideoCard>> categoriesVideos = new HashMap<>();
+    public  static List<Category> categories = new ArrayList<>();
+    public  static List<PlayList> homePlaylists;
+    public  static  HashMap<String, List<VideoCard>> categoryMap;
     public static JsonObject logicData = new JsonObject();
     public static JsonObject feedMainData = new JsonObject();
     public static final Map<String, String> constantMacros = new HashMap<>();
@@ -119,7 +124,6 @@
      */
     public static boolean keepScreenOn = false;
     public static boolean hasHomeScreen = false;
-    public static boolean showMenu = false;
 
     /**
      * Macros
@@ -267,7 +271,7 @@
 
     public static String[] recentVideosIds;
 
-    public static boolean isLTR = false;
+    public static boolean isLTR = true;
     public enum reasonVideoEnd {
         SELECT_DIFF_VIDEO,
         BACK_CLICK,

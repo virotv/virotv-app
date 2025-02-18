@@ -290,7 +290,7 @@ public class ContentCardDefault extends Presenter {
         }
 
         int randomStartPos;
-        if (Integer.parseInt(viewHolder.videoCard.getVideoDuration()) > 0 ) {
+        if (viewHolder.videoCard.getVideoDuration() != null && Integer.parseInt(viewHolder.videoCard.getVideoDuration()) > 0 ) {
             // Calculate a random start position within the video duration
             randomStartPos = GlobalFuncs.genRandomNum( Integer.parseInt(viewHolder.videoCard.getVideoDuration())/ 4, Integer.parseInt(viewHolder.videoCard.getVideoDuration())/2);
         } else {

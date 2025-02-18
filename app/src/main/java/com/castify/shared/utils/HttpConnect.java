@@ -16,8 +16,33 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
+
+import kotlinx.serialization.json.JsonArray;
+
 public class HttpConnect {
     private static final String TAG = "HttpConnect";
+    public static String getReqStr(String fetchURL, Context context) {
+        fetchURL = fetchURL.replace(" " ,  "%20");
+        try {
+            HttpURLConnection con = (HttpURLConnection)new URL(fetchURL).openConnection();
+            con.setRequestMethod("GET");
+            con.setRequestProperty("Content-Type", "application/json");
+
+            try(BufferedReader br = new BufferedReader(new InputStreamReader(con.getInputStream(), StandardCharsets.UTF_8))) {
+                StringBuilder response = new StringBuilder();
+                String responseLine;
+                while ((responseLine = br.readLine()) != null) {
+                    response.append(responseLine.trim());
+                }
+                return String.valueOf(response);
+            }
+        }catch (Exception e) {
+            GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
+        }
+        return null;
+    }
+
+
     public static JsonObject getReq(String fetchURL, Context context) {
         fetchURL = fetchURL.replace(" " ,  "%20");
         try {

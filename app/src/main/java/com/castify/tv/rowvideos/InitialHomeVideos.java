@@ -88,33 +88,33 @@ public class InitialHomeVideos extends RowsSupportFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         recyclerView = getVerticalGridView(); // Works for RowsSupportFragment
-        if (recyclerView != null) {
-            RecyclerView.RecycledViewPool viewPool = new RecyclerView.RecycledViewPool();
-            recyclerView.setRecycledViewPool(viewPool);
-            recyclerView.setHasFixedSize(true); // Prevents layout recalculations
-            recyclerView.setDrawingCacheEnabled(true); // Enable drawing cache
-            recyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH); // Higher quality
-            Objects.requireNonNull(recyclerView.getLayoutManager()).setItemPrefetchEnabled(true);
-            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                int lastScrollY = 0;
-                @Override
-                public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
-                    super.onScrolled(recyclerView, dx, dy);
-
-                    if (dy > 0) {
-                        tvHome.menuBarPanel.setVisibility(View.GONE);
-                        // Scrolling Down
-//                    onScrollDown();
-                    } else if (dy < 0) {
-                        if (selectedRowPos == 0){
-                            tvHome.menuBarPanel.setVisibility(View.VISIBLE);
-                        }
-                        // Scrolling Up
-//                    onScrollUp();
-                    }
-                }
-            });
-        }
+//        if (recyclerView != null) {
+//            RecyclerView.RecycledViewPool viewPool = new RecyclerView.RecycledViewPool();
+//            recyclerView.setRecycledViewPool(viewPool);
+//            recyclerView.setHasFixedSize(true); // Prevents layout recalculations
+//            recyclerView.setDrawingCacheEnabled(true); // Enable drawing cache
+//            recyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH); // Higher quality
+//            Objects.requireNonNull(recyclerView.getLayoutManager()).setItemPrefetchEnabled(true);
+//            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+//                int lastScrollY = 0;
+//                @Override
+//                public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
+//                    super.onScrolled(recyclerView, dx, dy);
+//
+//                    if (dy > 0) {
+//                        tvHome.menuBarPanel.setVisibility(View.GONE);
+//                        // Scrolling Down
+////                    onScrollDown();
+//                    } else if (dy < 0) {
+//                        if (selectedRowPos == 0){
+//                            tvHome.menuBarPanel.setVisibility(View.VISIBLE);
+//                        }
+//                        // Scrolling Up
+////                    onScrollUp();
+//                    }
+//                }
+//            });
+//        }
     }
 
     @Override
@@ -157,39 +157,38 @@ public class InitialHomeVideos extends RowsSupportFragment {
        try {
            mAdapter.clear();
            int index = 0;
-           for (Map.Entry<PlayList, List<VideoCard>> category  : GlobalVars.videos.entrySet()) {
-               PlayList playList = category.getKey();
-               List<VideoCard> videoCards = category.getValue();
-               if (Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
-                   String[] cwIds = PlayerUtils.getCwVideoIdsSortedByTime().toArray(new String[0]);
-                   playList.setItemIds(cwIds);
-                   videoCards = DataOrganizer.getPlayListVideos(playList);
-               }
+           for (PlayList playList  : GlobalVars.homePlaylists) {
+               List<VideoCard> videoCards = playList.getVideos();
+//               if (Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
+//                   String[] cwIds = PlayerUtils.getCwVideoIdsSortedByTime().toArray(new String[0]);
+//                   playList.setItemIds(cwIds);
+//                   videoCards = DataOrganizer.getPlayListVideos(playList);
+//               }
 
-               if (playList.getItemIds() != null && playList.getItemIds().length > 0) {
-                   HeaderItem cardPresenterHeader = new HeaderItem(index, (category.getKey()).getName());
+               if (!videoCards.isEmpty()) {
+                   HeaderItem cardPresenterHeader = new HeaderItem(index, playList.getName());
                    ArrayObjectAdapter cardRowAdapter;
-                   if ( index == 0) {
-                       cardPresenterHeader = new HeaderItem(0, "");
-                       cardRowAdapter = new ArrayObjectAdapter(new ContentCardBanner(true, this::autoNextCarousel));
-                   } else if (index == 1 && Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
-                       cardPresenterHeader = new HeaderItem(index, (category.getKey()).getName());
-                       cardRowAdapter = new ArrayObjectAdapter(new ContentCardDefault(-1, -1, true, false, true));
+//                   if ( index == 0) {
+//                       cardPresenterHeader = new HeaderItem(0, "");
+//                       cardRowAdapter = new ArrayObjectAdapter(new ContentCardBanner(false, this::autoNextCarousel));
+//                   } else
+                   if (index == 1 && Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
+                       cardPresenterHeader = new HeaderItem(index, playList.getName());
+                       cardRowAdapter = new ArrayObjectAdapter(new ContentCardDefault(-1, -1, false, false, true));
                    } else {
-                       cardRowAdapter  = new ArrayObjectAdapter(new ContentCardDefault(-1, -1, true, false));
+                       cardRowAdapter  = new ArrayObjectAdapter(new ContentCardDefault(-1, -1, false, false));
                    }
                    cardPresenterHeader.setDescription(playList.getEntity_id());
-                   if (!videoCards.isEmpty()) {
-                       for (VideoCard videoCard : videoCards) {
-                           PlayerUtils.cwVideoConfig(videoCard);
-                           videoCard.setPlaylistId(playList.getEntity_id());
-                           videoCard.setDetailedCarousel(category.getKey().isDetailedCarousel());
-                           videoCard.setCategory(category.getKey().getName());
-                           cardRowAdapter.add(videoCard);
-                       }
-                       ListRow lR = new ListRow(cardPresenterHeader, cardRowAdapter);
-                       mAdapter.add(lR);
+
+                   for (VideoCard videoCard : videoCards) {
+                       PlayerUtils.cwVideoConfig(videoCard);
+                       videoCard.setPlaylistId(playList.getEntity_id());
+//                           videoCard.setDetailedCarousel(category.getKey().isDetailedCarousel());
+                       videoCard.setCategory(playList.getName());
+                       cardRowAdapter.add(videoCard);
                    }
+                   ListRow lR = new ListRow(cardPresenterHeader, cardRowAdapter);
+                   mAdapter.add(lR);
                }
                index++;
            }

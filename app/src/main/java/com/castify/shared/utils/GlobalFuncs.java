@@ -129,6 +129,7 @@ import com.google.android.gms.ads.identifier.AdvertisingIdClient;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 import com.usercentrics.sdk.BannerSettings;
 import com.usercentrics.sdk.UsercentricsBanner;
 
@@ -141,6 +142,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Type;
 import java.math.RoundingMode;
 import java.net.HttpURLConnection;
 import java.net.Inet4Address;
@@ -162,6 +164,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
+import java.util.Scanner;
 import java.util.Set;
 
 import kotlin.Unit;
@@ -1438,8 +1441,8 @@ public class GlobalFuncs {
             videoStatistics.removeAllViews();
 
             // Show video views
-            if (!GlobalFuncs.checkString(videoCard.getViews()).isEmpty() && Integer.parseInt(videoCard.getViews()) > 0) {
-                videoStatistics.addView(statisticsView(context, ContextCompat.getDrawable(context, R.drawable.icon_review), null, formatCounts(videoCard.getViews()), "#ECF0F1"));
+            if (videoCard.getViews() > 0) {
+                videoStatistics.addView(statisticsView(context, ContextCompat.getDrawable(context, R.drawable.icon_review), null, formatCounts(String.valueOf(videoCard.getViews())), "#ECF0F1"));
             }
 
             // Show Video likes
@@ -2612,17 +2615,6 @@ public class GlobalFuncs {
         return entryList.get(randomIndex);
     }
 
-    public  static  void updateVideoInList(VideoCard vidToUpdate) {
-        int index = 0;
-        for (VideoCard videoCard : allVideos){
-            if (videoCard.getId() == vidToUpdate.getId()) {
-                break;
-            }
-            index ++;
-        }
-        allVideos.set(index, vidToUpdate);
-    }
-
 
     public  static  void keepScreenOn( Activity activity, boolean keepOn) {
         GlobalVars.keepScreenOn = keepOn;
@@ -2667,6 +2659,36 @@ public class GlobalFuncs {
         if (itemViewHolder != null && itemViewHolder.view != null) {
             itemViewHolder.view.setOnKeyListener(null);
         }
+    }
+
+
+
+    public static void parseJSON(String json) {
+        Gson gson = new Gson();
+
+        Type mapType = new TypeToken<HashMap<String, List<VideoCard>>>(){}.getType();
+        GlobalVars.categoryMap = gson.fromJson(json, mapType);
+
+        // Log category names
+        for (String category : GlobalVars.categoryMap.keySet()) {
+            Log.d("CATEGORY", "Category: " + category + " | Videos: " + GlobalVars.categoryMap.get(category).size());
+        }
+    }
+
+    public  static  List<VideoCard> getAllVideos() {
+        List<VideoCard> allVideos = new ArrayList<>();
+        for (PlayList homePlaylist : GlobalVars.homePlaylists) {
+            if (homePlaylist.getVideos() != null && !homePlaylist.getVideos().isEmpty()) {
+                allVideos.addAll(homePlaylist.getVideos());
+            }
+        }
+
+        for (List<VideoCard> videos : GlobalVars.categoriesVideos.values()) {
+            if (!videos.isEmpty()) {
+                allVideos.addAll(videos);
+            }
+        }
+        return allVideos;
     }
 }
 

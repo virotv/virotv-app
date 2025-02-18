@@ -3,11 +3,15 @@
 package com.castify.tv.rowvideos;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.FragmentManager;
 import androidx.leanback.app.VerticalGridSupportFragment;
 import androidx.leanback.widget.ArrayObjectAdapter;
 import androidx.leanback.widget.FocusHighlight;
@@ -19,34 +23,42 @@ import androidx.leanback.widget.RowPresenter;
 import androidx.leanback.widget.VerticalGridView;
 
 import com.castify.shared.models.Analytics;
+import com.castify.shared.models.Category;
 import com.castify.shared.models.PlayList;
 import com.castify.shared.models.VideoCard;
 import com.castify.shared.utils.AppAnalytics;
 import com.castify.shared.utils.DataOrganizer;
 import com.castify.shared.utils.GlobalFuncs;
 import com.castify.shared.utils.GlobalVars;
+import com.castify.shared.utils.HttpConnect;
 import com.castify.tv.activities.TVHome;
 import com.castify.tv.pages.CategoryVideosPage;
 import com.castify.tv.presenters.ContentCardDefault;
 import com.castify.tv.presenters.CustomVerticalGridPresenter;
 import com.castify.tv.utils.TVUtils;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
+import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class CategoryVideos extends VerticalGridSupportFragment {
     final int COL_NUM = 3;
     private final String TAG = CategoryVideos.class.getSimpleName();
     private ArrayObjectAdapter mAdapter;
-    PlayList category;
+    Category category;
     CategoryVideosPage categoryVideosPage;
     public static int clickedItemPos;
     VerticalGridView gridView;
 
     public CategoryVideos() {}
 
-    public void initVars(CategoryVideosPage categoryVideosPage, PlayList category) {
+    public void initVars(CategoryVideosPage categoryVideosPage, Category category) {
         this.categoryVideosPage = categoryVideosPage;
         this.category = category;
     }
@@ -90,20 +102,44 @@ public class CategoryVideos extends VerticalGridSupportFragment {
     }
 
     private void loadRows() {
-        try {
-            Map<PlayList, List<VideoCard>> playListLists = DataOrganizer.bindCategoryPlaylistVideos(category);
-            for (Map.Entry<PlayList, List<VideoCard>> playListList : playListLists.entrySet()) {
-                for (VideoCard videoCard : playListList.getValue()) {
-                    mAdapter.add(videoCard);
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
+
+        executor.execute(() -> {
+            List<VideoCard> videoCards = getCategoryVideos();
+
+            handler.post(() -> {
+                if (videoCards != null) {
+                    Log.e("videoCardsvideoCards", videoCards.size()+"");
+                    for (VideoCard videoCard : videoCards) {
+                        mAdapter.add(videoCard);
+                    }
+                    setSelectedPosition(clickedItemPos);
                 }
-            }
-            setSelectedPosition(clickedItemPos);
-        } catch (Exception e) {
-            GlobalFuncs.logError(true, Objects.requireNonNull(new Object() {
-            }.getClass().getEnclosingMethod()), e);
-        }
+            });
+        });
     }
 
+    private  List<VideoCard> getCategoryVideos() {
+        if (category != null && GlobalVars.categoriesVideos.get(category.getId()) != null && !Objects.requireNonNull(GlobalVars.categoriesVideos.get(category.getId())).isEmpty()) {
+            return  GlobalVars.categoriesVideos.get(category.getId());
+        }
+        List<VideoCard> videoCards = new ArrayList<>();
+        try {
+            String homeData = "https://pixen.b-cdn.net/" + category.getPath();
+            String resData = HttpConnect.getReqStr(homeData, requireContext());
+            if (resData != null ) {
+                Gson gson = new Gson();
+                Type listType = new TypeToken<List<VideoCard>>() {}.getType();
+                videoCards = gson.fromJson(resData, listType);
+                GlobalVars.categoriesVideos.put(category.getId(), videoCards);
+            }
+        } catch (Exception e) {
+            GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
+            }.getClass().getEnclosingMethod()), e);
+        }
+        return  videoCards;
+    }
 
     private void setupEventListeners() {
         setOnItemViewClickedListener(new ItemViewClickedListener());

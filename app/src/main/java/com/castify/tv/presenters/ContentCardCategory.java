@@ -17,7 +17,8 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.ui.PlayerView;
 
 import com.castify.R;
-import com.castify.shared.models.PlayList;
+import com.castify.shared.models.Category;
+import com.castify.shared.utils.GlobalFuncs;
 
 public class ContentCardCategory extends Presenter {
     Context context;
@@ -48,7 +49,7 @@ public class ContentCardCategory extends Presenter {
 
     @Override
     public void onBindViewHolder(ViewHolder viewHolder, Object item) {
-        contentCard(viewHolder, (PlayList) item);
+        contentCard(viewHolder, (Category) item);
     }
 
     @Override
@@ -56,10 +57,11 @@ public class ContentCardCategory extends Presenter {
     }
 
 
-    private void contentCard(ViewHolder vH, PlayList playList) {
+    private void contentCard(ViewHolder vH, Category category) {
         CustomViewHolder viewHolder = (CustomViewHolder) vH;
-        viewHolder.playList = playList;
-        viewHolder.title.setText(viewHolder.playList.getName());
+        viewHolder.category = category;
+        viewHolder.title.setText(viewHolder.category.getName());
+        GlobalFuncs.loadImage(category.getThumbnail(), context, viewHolder.thumbnailImage);
     }
 
 
@@ -82,7 +84,7 @@ public class ContentCardCategory extends Presenter {
         ImageView thumbnailImage;
         TextView title;;
         CardView cardView;
-        PlayList playList;
+        Category category;
         CustomViewHolder(View view) {
             super(view);
         }

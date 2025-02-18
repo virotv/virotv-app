@@ -26,7 +26,9 @@ import androidx.leanback.widget.RowPresenter;
 import com.annimon.stream.Collectors;
 import com.annimon.stream.Stream;
 import com.castify.shared.models.Analytics;
+import com.castify.shared.models.Category;
 import com.castify.shared.models.PageModel;
+import com.castify.shared.models.PlayList;
 import com.castify.shared.models.VideoCard;
 import com.castify.shared.models.graphics.PageGraphics;
 import com.castify.shared.utils.AppAnalytics;
@@ -57,7 +59,7 @@ public class SearchVideos extends VerticalGridSupportFragment  implements Sugges
     int clickedItemPos;
     int suggestionSize = 4;
     public SearchVideos() {}
-
+    public List<VideoCard> allVideos =  new ArrayList<>();
     public static SearchVideos newInstance() {
         return new SearchVideos();
     }
@@ -66,6 +68,7 @@ public class SearchVideos extends VerticalGridSupportFragment  implements Sugges
         this.focusView = focusView;
         pageGraphics = Graphics.getPageGraphics(pageModel);
         this.tvSearchPage = tvSearchPage;
+        allVideos = GlobalFuncs.getAllVideos();
     }
 
 //    @Override
@@ -142,7 +145,7 @@ public class SearchVideos extends VerticalGridSupportFragment  implements Sugges
                 return;
             }
 
-            List<VideoCard> filteredArticleList = (Stream.of(GlobalVars.allVideos).filter(videoCard -> videoCard.getTitle().toLowerCase().contains(keyword.toLowerCase())
+            List<VideoCard> filteredArticleList = (Stream.of(allVideos).filter(videoCard -> videoCard.getTitle().toLowerCase().contains(keyword.toLowerCase())
                 || (videoCard.getPlaylistName() != null && videoCard.getPlaylistName().toLowerCase().contains(keyword.toLowerCase()))
             )).collect(Collectors.toList());
             if (filteredArticleList == null) {

@@ -46,6 +46,7 @@ public class TVDynamicViews {
         try {
             Intent intent = new Intent(ctx,  TVPlayerActivity.class);
             intent.putExtra(GlobalVars.selectedVideoToPlayTag, videoCard.getId());
+            Log.e("selectedVideoToPlayTag", videoCard.getId());
             intent.putExtra(GlobalVars.currentPageModelTag,  pageModel);
             intent.putExtra(GlobalVars.playlist, playListId);
 //            if ( categories != null){

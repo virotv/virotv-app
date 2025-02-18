@@ -17,10 +17,6 @@ import static com.castify.shared.utils.GlobalVars.jsonVersion;
 import static com.castify.shared.utils.GlobalVars.manifestModel;
 import static com.castify.shared.utils.GlobalVars.menuBar;
 import static com.castify.shared.utils.GlobalVars.menus;
-import static com.castify.shared.utils.GlobalVars.myListEnabled;
-import static com.castify.shared.utils.GlobalVars.playlist;
-import static com.castify.shared.utils.GlobalVars.recentVideosIds;
-import static com.castify.shared.utils.GlobalVars.showMenu;
 import static com.castify.shared.utils.GlobalVars.typeCategories;
 import static com.castify.shared.utils.GlobalVars.typeContainers;
 import static com.castify.shared.utils.GlobalVars.typePlaylist;
@@ -182,7 +178,7 @@ public class DataOrganizer {
             MenuBar menuBar = gson.fromJson(String.valueOf(menu), MenuBar.class);
             if (menuBar != null) {
                 // Set the global variable showMenu based on the parsed data
-                showMenu = Boolean.parseBoolean(menuBar.getMenu_open());
+//                showMenu = Boolean.parseBoolean(menuBar.getMenu_open());
                 return menuBar;
             }
         } catch (Exception e) {
@@ -296,6 +292,7 @@ public class DataOrganizer {
 
     public static  List<VideoCard> getVideosByPrefIds(SharedPreferences pref) {
         List<String> myLists = PlayerUtils.getContentsFromPrefSortedByTime(pref);
+        List<VideoCard> allVideos = GlobalFuncs.getAllVideos();
         List<VideoCard> videos = new ArrayList<>();
         for (String videoId : myLists) {
             VideoCard videoCard = Stream.of(allVideos).filter(v -> v.getId().equals(videoId)).findFirst().orElse(null);
