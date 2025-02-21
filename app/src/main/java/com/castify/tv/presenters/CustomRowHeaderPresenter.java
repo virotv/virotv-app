@@ -37,13 +37,13 @@ public class CustomRowHeaderPresenter extends RowHeaderPresenter {
             vh.view.setAlpha((float) 1.0);
             TextView title = vh.view.findViewById(R.id.row_header);
             title.setPaddingRelative(paddingStart, 0, 0, 0);
+            title.setTextSize(18);
             assert headerItem != null;
             if (!TextUtils.isEmpty(headerItem.getName())) {
                 title.setText(headerItem.getName().trim());
                 title.setAlpha((float) 1.0);
             }
             FontStyles.setFontArimoBold(15, title.getContext(), title, true);
-
         } catch (Exception e) {
             GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
         }

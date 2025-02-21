@@ -98,7 +98,7 @@
         android:paddingEnd="2dp"
         android:textAlignment="textStart"
         android:textColor="@color/white"
-        android:textSize="12sp"
+        android:textSize="15sp"
         android:paddingTop="5dp"
         app:layout_constraintTop_toBottomOf="@+id/focusIndicator"
         app:layout_constraintStart_toStartOf="parent"

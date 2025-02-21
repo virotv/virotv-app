@@ -32,6 +32,7 @@ import androidx.media3.ui.AspectRatioFrameLayout;
 import androidx.media3.ui.PlayerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.castify.R;
 import com.castify.shared.models.Analytics;
 import com.castify.shared.models.VideoCard;
@@ -76,7 +77,7 @@ public class ContentCardBanner extends Presenter {
                 if (viewHolder.videoCard.isForAd()) {
                     viewHolder.exoPlayerAdIntegration.requestAds();
                 } else {
-                    viewHolder.handler.postDelayed(viewHolder.playVideoRunnable, 2500);
+//                    viewHolder.handler.postDelayed(viewHolder.playVideoRunnable, 2500);
                 }
                 viewHolder.defaultCardViews.setForeground(ContextCompat.getDrawable(context, R.drawable.card_border_focused));
                 new Handler().postDelayed(() -> {
@@ -86,8 +87,8 @@ public class ContentCardBanner extends Presenter {
                 if (viewHolder.videoCard.isForAd()) {
                     viewHolder.exoPlayerAdIntegration.skipAd();
                 }
-                viewHolder.handler.removeCallbacks(viewHolder.playVideoRunnable);
-                viewHolder.handler.post(() -> releasePlayer(viewHolder, true));
+//                viewHolder.handler.removeCallbacks(viewHolder.playVideoRunnable);
+//                viewHolder.handler.post(() -> releasePlayer(viewHolder, true));
                 viewHolder.defaultCardViews.setForeground(ContextCompat.getDrawable(context, R.drawable.card_border_unfocused));
             }
         });
@@ -115,7 +116,7 @@ public class ContentCardBanner extends Presenter {
         Glide.with(context)
                 .load(viewHolder.videoCard.getThumbnail())
                 .placeholder(R.drawable.bg_empty_carousel) // Use placeholder for better perceived performance
-//                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                 .into(viewHolder.thumbnailImage);
         viewHolder.bannerTitle.setText(viewHolder.videoCard.getTitle());
         viewHolder.bannerDesc.setText(viewHolder.videoCard.getDescription());

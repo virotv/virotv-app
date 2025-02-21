@@ -180,7 +180,8 @@ public class SplashScreen extends FragmentActivity  {
         @SuppressLint("SimpleDateFormat")
         @Override
         protected Integer  doInBackground(Void... voids) {
-            String homeData = "https://pixen.b-cdn.net/home.json";
+            String homeData = "https://drive.usercontent.google.com/uc?id=13iCjdBNu-c2_CKs4YoJnxH9_fIYjuDov&export=download";
+//            String homeData = "https://pixen.b-cdn.net/home.json";
             try {
                 String resData = HttpConnect.getReqStr(homeData, splashScreenCtxt);
                 if (resData != null ) {

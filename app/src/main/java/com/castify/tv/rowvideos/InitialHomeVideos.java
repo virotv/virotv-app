@@ -168,11 +168,10 @@ public class InitialHomeVideos extends RowsSupportFragment {
                if (!videoCards.isEmpty()) {
                    HeaderItem cardPresenterHeader = new HeaderItem(index, playList.getName());
                    ArrayObjectAdapter cardRowAdapter;
-//                   if ( index == 0) {
-//                       cardPresenterHeader = new HeaderItem(0, "");
-//                       cardRowAdapter = new ArrayObjectAdapter(new ContentCardBanner(false, this::autoNextCarousel));
-//                   } else
-                   if (index == 1 && Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
+                   if ( index == 0) {
+                       cardPresenterHeader = new HeaderItem(0, "");
+                       cardRowAdapter = new ArrayObjectAdapter(new ContentCardBanner(false, this::autoNextCarousel));
+                   } else if (index == 1 && Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
                        cardPresenterHeader = new HeaderItem(index, playList.getName());
                        cardRowAdapter = new ArrayObjectAdapter(new ContentCardDefault(-1, -1, false, false, true));
                    } else {
