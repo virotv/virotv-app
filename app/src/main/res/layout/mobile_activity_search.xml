@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/screen_shadow"
-    tools:context="com.castify.mobile.activities.MobiSearch">
+    tools:context="com.pixentv.mobile.activities.MobiSearch">
 
     <include
         layout="@layout/shared_page_bg"/>

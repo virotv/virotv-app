@@ -12,7 +12,7 @@ if (gradlePropertiesFile.exists()) {
 }
 
 android {
-    namespace 'com.castify'
+    namespace 'com.pixentv'
     compileSdk 34
 
     buildFeatures {
@@ -28,7 +28,7 @@ android {
             options.incremental = true // one flag, and things will get MUCH faster
         }
 
-        applicationId "com.castify"
+        applicationId "com.pixentv"
         minSdk 24
         targetSdk 34
         versionCode 12345
@@ -115,7 +115,6 @@ dependencies {
     implementation 'androidx.navigation:navigation-fragment:2.7.7'
     implementation 'androidx.navigation:navigation-ui:2.7.7'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-
 
 
 //    implementation 'com.google.android.exoplayer:extension-mediasession:2.18.1'

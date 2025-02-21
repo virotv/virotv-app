@@ -39,7 +39,7 @@
 
 
     <application
-        android:name="com.castify.tv.utils.MyApplication"
+        android:name="com.pixentv.tv.utils.MyApplication"
         android:allowBackup="true"
         android:banner="@drawable/banner"
         android:icon="@mipmap/ic_launcher"
@@ -78,7 +78,7 @@
 
                 <data
                     android:scheme="tvrecommendations"
-                    android:host="com.castify"
+                    android:host="com.pixentv"
                     android:pathPrefix="/player" />
             </intent-filter>
             <intent-filter
@@ -165,7 +165,7 @@
         <!--            android:name="com.google.android.gms.tagmanager.TagManagerPreviewActivity"-->
         <!--            android:noHistory="true"> &lt;!&ndash; optional, removes previewActivity from activity stack. &ndash;&gt;-->
         <!--            <intent-filter>-->
-        <!--                <data android:scheme="com.castify" />-->
+        <!--                <data android:scheme="pixentv" />-->
         <!--                <action android:name="android.intent.action.VIEW" />-->
         <!--                <category android:name="android.intent.category.DEFAULT" />-->
         <!--                <category android:name="android.intent.category.BROWSABLE"/>-->
@@ -187,7 +187,7 @@
             android:value="false" />
 <!--                        <meta-data-->
 <!--                            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"-->
-<!--                            android:value="com.castify.mobile.utils.CastOptionsProvider" />-->
+<!--                            android:value="pixentv.mobile.utils.CastOptionsProvider" />-->
 
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"

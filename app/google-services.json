@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "162510450960",
-    "project_id": "channel-fight-85f0f",
-    "storage_bucket": "channel-fight-85f0f.appspot.com"
+    "project_number": "782256778905",
+    "project_id": "pixen-94034",
+    "storage_bucket": "pixen-94034.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:162510450960:android:81fd8fd230c82346177595",
+        "mobilesdk_app_id": "1:782256778905:android:426c64d3f6135319bb1208",
         "android_client_info": {
-          "package_name": "com.castify"
+          "package_name": "com.pixentv"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "162510450960-edncam6vi1pbl6lu0et35qj7la1tivao.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBSehEj3VXIwSx9ImFhi2XL_VfV-bBFvQs"
+          "current_key": "AIzaSyCQEXiZnyeocOC0UZXKkrnaSbSXU7J2wHo"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "162510450960-edncam6vi1pbl6lu0et35qj7la1tivao.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

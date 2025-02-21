@@ -1,0 +1,96 @@
+package com.pixentv.tv.pages;
+
+import static com.pixentv.shared.utils.GlobalFuncs.showPageProgressLoader;
+
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
+import com.pixentv.R;
+import com.pixentv.shared.models.Analytics;
+import com.pixentv.shared.models.PageModel;
+import com.pixentv.shared.models.PlayList;
+import com.pixentv.shared.utils.AppAnalytics;
+import com.pixentv.shared.utils.DataOrganizer;
+import com.pixentv.shared.utils.GlobalFuncs;
+import com.pixentv.shared.utils.GlobalVars;
+import com.pixentv.tv.activities.TVHome;
+import com.pixentv.tv.rowvideos.InitialHomeVideos;
+
+import java.util.List;
+import java.util.Objects;
+
+public class TVHomePage extends Fragment {
+    Bundle bundle;
+    public View homeRootView;
+    PageModel pageModel = null;
+    InitialHomeVideos initialHomePage;
+
+    public TVHomePage() {}
+    public static TVHomePage newInstance() {
+        return new TVHomePage();
+    }
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View homeView =  inflater.inflate(R.layout.tv_home, container, false);
+        homeRootView = homeView;
+        try {
+            Analytics.navigation(Analytics.NavEvents.PAGE_HOME);
+            bundle = getArguments();
+            android.transition.Slide transition = new android.transition.Slide(Gravity.BOTTOM);
+            transition.setDuration(300);
+            loadData();
+        } catch (Exception e) {
+            GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
+        }
+        return homeView;
+    }
+
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        AppAnalytics.trackScreens(requireContext(), pageModel);
+    }
+
+    public void loadData() {
+        List<PlayList> homePlayList = DataOrganizer.getAllPlaylists();
+        FragmentManager fragmentManager = getParentFragmentManager();
+        FragmentTransaction ft = fragmentManager.beginTransaction();
+
+        initialHomePage = InitialHomeVideos.newInstance();
+        boolean finalIdHub = false;
+        try {
+            if ( bundle != null) {
+                finalIdHub = bundle.getBoolean(GlobalVars.isHub);
+            }
+        } catch (Exception e) {
+            GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
+        }
+
+        initialHomePage.initVars(this, pageModel, finalIdHub);
+        ft.replace(R.id.homePageVideos, initialHomePage);
+        ft.commit();
+        showPageProgressLoader(((TVHome) requireActivity()), false);
+    }
+    public  void notifyAdapterChanged() {
+        initialHomePage.notifyAdapterChanged();
+    }
+
+    public  void setSelectedRowPos(int pos) {
+        initialHomePage.setSelectedRowPos(pos);
+    }
+
+    public  int getSelectedRowPos() {
+        return initialHomePage.getSelectedRowPos();
+    }
+}

@@ -7,25 +7,25 @@
 
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.castify.mobile.fragments.MobiInitialHome"
+        android:name="com.pixentv.mobile.fragments.MobiInitialHome"
         android:label="Home"
         tools:layout="@layout/mobile_activity_home_initial_frag_page" />
 
     <fragment
         android:id="@+id/navigation_favourites"
-        android:name="com.castify.mobile.fragments.MobiInitialHome"
+        android:name="com.pixentv.mobile.fragments.MobiInitialHome"
         android:label="Home"
         tools:layout="@layout/mobile_activity_home_initial_frag_page" />
 
     <fragment
         android:id="@+id/navigation_search"
-        android:name="com.castify.mobile.fragments.MobiInitialHome"
+        android:name="com.pixentv.mobile.fragments.MobiInitialHome"
         android:label="Home"
         tools:layout="@layout/mobile_activity_home_initial_frag_page" />
 
     <fragment
         android:id="@+id/navigation_profile"
-        android:name="com.castify.mobile.fragments.MobiInitialHome"
+        android:name="com.pixentv.mobile.fragments.MobiInitialHome"
         android:label="Home"
         tools:layout="@layout/mobile_activity_home_initial_frag_page" />
 

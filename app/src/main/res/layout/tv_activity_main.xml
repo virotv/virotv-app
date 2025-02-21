@@ -49,7 +49,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:nextFocusDown="@id/main_layout">
-        <com.castify.tv.utils.FocusAwareRecyclerView
+        <com.pixentv.tv.utils.FocusAwareRecyclerView
             android:id="@+id/menuItemsRV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/list"
-    android:name="com.castify.tv.pages.SettingsPage"
+    android:name="com.pixentv.tv.pages.SettingsPage"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginLeft="16dp"
@@ -11,7 +11,7 @@
     android:layout_marginTop="@dimen/lb_browse_padding_top"
     android:layout_marginStart="@dimen/screen_edge_padding_start"
     tools:context=".tv.pages.SettingsPage">
-    <com.castify.tv.utils.FocusAwareRecyclerView
+    <com.pixentv.tv.utils.FocusAwareRecyclerView
         android:id="@+id/settingPagesRV"
         android:layout_width="268dp"
         android:layout_height="wrap_content"

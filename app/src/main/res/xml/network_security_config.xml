@@ -2,7 +2,7 @@
 <network-security-config>
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
-<!--            <certificates src="@raw/castify"/>-->
+<!--            <certificates src="@raw/pixentv"/>-->
             <certificates src="@raw/castify_cdn_1"/>
             <certificates src="@raw/castify_cdn_2"/>
             <certificates src="system"/>
