@@ -172,7 +172,7 @@ public class ContentCardDefault extends Presenter {
 
     private void updateProgress(ProgressBar cwProgress, VideoCard videoCard) {
         try {
-             if (includeCW && Integer.parseInt(videoCard.getVideoDuration()) > 0) {
+             if (includeCW && videoCard.getDuration() > 0) {
                  long currentProgress = videoCard.getCwPos();
                  if ( currentProgress > 0) {
                      cwProgress.setMax(Integer.parseInt(videoCard.getVideoDuration()) * 1000);

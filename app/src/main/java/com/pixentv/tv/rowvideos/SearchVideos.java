@@ -178,10 +178,10 @@ public class SearchVideos extends VerticalGridSupportFragment  implements Sugges
     public List<VideoCard> getPreviousSearches() {
         List<VideoCard> previousSearches = DataOrganizer.getVideosByPrefIds(GlobalVars.previousSearchList);
         if (previousSearches.isEmpty()) {
-            previousSearches = allVideos.subList(0, 9);
+            previousSearches = allVideos.subList(0, 50);
         } else {
-          if (previousSearches.size() <=9) {
-              previousSearches.addAll(allVideos.subList(0, 9 - previousSearches.size()));
+          if (previousSearches.size() <=50) {
+              previousSearches.addAll(allVideos.subList(0, 50 - previousSearches.size()));
           }
         }
         return previousSearches;

@@ -1230,7 +1230,8 @@ public class GlobalFuncs {
      * @return The VideoCard object with the matching ID, or null if not found.
      */
     public static VideoCard getVideo(String videoId) {
-        return (Stream.of(GlobalVars.allVideos).filter(videoCard -> videoCard.getId().toLowerCase().equals(videoId))).findFirst().orElse(null);
+        List<VideoCard> allVideos = getAllVideos();
+        return (Stream.of(allVideos).filter(videoCard -> videoCard.getId().toLowerCase().equals(videoId))).findFirst().orElse(null);
     }
 
     /**
@@ -2676,16 +2677,22 @@ public class GlobalFuncs {
 
     public  static  List<VideoCard> getAllVideos() {
         List<VideoCard> allVideos = new ArrayList<>();
-        for (PlayList homePlaylist : GlobalVars.homePlaylists) {
-            if (homePlaylist.getVideos() != null && !homePlaylist.getVideos().isEmpty()) {
-                allVideos.addAll(homePlaylist.getVideos());
+        try {
+            for (PlayList homePlaylist : GlobalVars.homePlaylists) {
+                if (homePlaylist.getVideos() != null && !homePlaylist.getVideos().isEmpty()) {
+                    allVideos.addAll(homePlaylist.getVideos());
+                }
             }
-        }
 
-        for (List<VideoCard> videos : GlobalVars.categoriesVideos.values()) {
-            if (!videos.isEmpty()) {
-                allVideos.addAll(videos);
+            for (List<VideoCard> videos : GlobalVars.categoriesVideos.values()) {
+                if (!videos.isEmpty()) {
+                    allVideos.addAll(videos);
+                }
             }
+        } catch (Exception e) {
+            // Log the error with method details if an exception occurs
+            logError(true, Objects.requireNonNull(new Object() {
+            }.getClass().getEnclosingMethod()), e);
         }
         return allVideos;
     }

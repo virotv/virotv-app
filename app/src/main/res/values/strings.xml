@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
-    <string name="app_name"><![CDATA[APPLICATION_NAME]]></string>
+    <string name="app_name"><![CDATA[Pixen TV]]></string>
 
     <string name="app_id">FF2D2A5D</string>
     <string name="media_route_menu_title">Play on&#8230;</string>

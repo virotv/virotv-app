@@ -162,26 +162,27 @@ public class PlayerUtils {
     }
 
 
-    public static void  sendVideoEnd(GlobalVars.reasonVideoEnd reasonVideoEnd, long currentPos, long videoDuration, VideoCard videoCard, PageModel pageModel, Context...ctx) {
+    public static void  sendVideoEnd(GlobalVars.reasonVideoEnd reasonVideoEnd, long currentPos, String videoId) {
+        VideoCard videoCard = GlobalFuncs.getVideo(videoId);
+        if (videoCard == null) {
+            return;
+        }
         try {
             DateTime currentTime = new DateTime(DateTimeZone.UTC);
             videoCard.setContentEndTime(currentTime.toString());
-            if (reasonVideoEnd.equals(GlobalVars.reasonVideoEnd.VIDEO_END) || currentPos >= (videoDuration - 10)) {
+            if (reasonVideoEnd.equals(GlobalVars.reasonVideoEnd.VIDEO_END) || currentPos >= (videoCard.getDuration() - 10)) {
                 PlayerUtils.deleteContentFromPrefByKey(cwSPref, videoCard.getId()); // Delete content window (CW) data
             } else {
                 videoCard.setCurrentPlayPosition(currentPos);
-                PlayerUtils.addCw(videoCard, currentPos, videoDuration);
+                PlayerUtils.addCw(videoCard, currentPos, videoCard.getDuration() );
             }
             if (!reasonVideoEnd.equals(GlobalVars.reasonVideoEnd.VIDEO_END)){
                 Analytics.event(Analytics.Events.CONTENT_EXIT, videoCard);
             }
-            if (currentPos > 0) {
-                addContentToPrefWithTimeKeys(watchHistoryPref, videoCard.getId());
-            }
         }  catch (Exception e) {
             GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e );
         }
-        new AppAnalytics(GlobalVars.VIDEO_END, videoCard, pageModel).start();
+        new AppAnalytics(GlobalVars.VIDEO_END, videoCard, null).start();
     }
 
 

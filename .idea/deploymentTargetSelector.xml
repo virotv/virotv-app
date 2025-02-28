@@ -4,7 +4,7 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-02-18T09:43:49.519513Z">
+        <DropdownSelection timestamp="2025-02-25T16:12:40.078953Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=/Users/rigan/.android/avd/Television_1080p_API_31.avd" />

@@ -62,7 +62,10 @@ import com.usercentrics.sdk.UsercentricsOptions;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Type;
+import java.security.Timestamp;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
@@ -98,19 +101,8 @@ public class SplashScreen extends FragmentActivity  {
         splashImage = findViewById(R.id.splashImage);
         splashScreenLoader = findViewById(R.id.splashScreenLoader);
         appData = getSharedPreferences(Preferences.AppData.name(), Context.MODE_PRIVATE);
-        String splash = GlobalVars.appData.getString("splash", null);
-        if (splash != null) {
-            splashScreenLoader.setVisibility(View.GONE);
-            GlobalFuncs.setAppLogo(splash, this,splashImage);
-            splashScreenShown = true;
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                splashScreenLoader.setVisibility(View.VISIBLE);
-                splashImage.setBackground(ContextCompat.getDrawable(SplashScreen.this, R.drawable.screen_shadow));
-            }, 8000); //
-        } else  {
-            splashScreenLoader.setVisibility(View.VISIBLE);
-        }
-
+        splashImage.setImageResource(R.drawable.splash);
+        splashScreenLoader.setVisibility(View.GONE);
         cwSPref = getSharedPreferences(Preferences.CW.name(), Context.MODE_PRIVATE);
         myListSPref = getSharedPreferences(Preferences.Favs.name(), Context.MODE_PRIVATE);
         brightDataPref = getSharedPreferences(Preferences.BrightSDK.name(), Context.MODE_PRIVATE);
@@ -176,8 +168,9 @@ public class SplashScreen extends FragmentActivity  {
         @SuppressLint("SimpleDateFormat")
         @Override
         protected Integer  doInBackground(Void... voids) {
-            String homeData = "https://drive.usercontent.google.com/uc?id=13iCjdBNu-c2_CKs4YoJnxH9_fIYjuDov&export=download";
-//            String homeData = "https://pixen.b-cdn.net/home.json";
+            String homeData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/home.json";
+            homeData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/home.json";
+
             try {
                 String resData = HttpConnect.getReqStr(homeData, splashScreenCtxt);
                 if (resData != null ) {
@@ -192,7 +185,7 @@ public class SplashScreen extends FragmentActivity  {
             }
 
 
-            String categoriesData = "https://pixen.b-cdn.net/pixen_categories.json";
+            String categoriesData = "https://github.com/ayodorigan/pixent-tv-assets/raw/refs/heads/main/pixen_categories.json";
             if (categories.isEmpty()) {
                 try {
                     String resData = HttpConnect.getReqStr(categoriesData, splashScreenCtxt);
@@ -339,8 +332,8 @@ public class SplashScreen extends FragmentActivity  {
                 appData.edit().putString("splash", manifestModel.getSplash_screen()).apply();
                 if (!splashScreen.splashScreenShown && manifestModel != null && manifestModel.getSplash_screen() != null && !manifestModel.getSplash_screen().isEmpty()) {
                     splashScreen.splashScreenLoader.setVisibility(View.GONE);
-                    GlobalFuncs.setAppLogo(manifestModel.getSplash_screen(),splashScreen, splashScreen.splashImage);
-                    GlobalFuncs.loadThumbnailImage(manifestModel.getSplash_screen(), splashScreen, splashScreen.splashImage);
+//                    GlobalFuncs.setAppLogo(manifestModel.getSplash_screen(),splashScreen, splashScreen.splashImage);
+//                    GlobalFuncs.loadThumbnailImage(manifestModel.getSplash_screen(), splashScreen, splashScreen.splashImage);
                     splashScreen.splashScreenShown = true;
                 }
             }

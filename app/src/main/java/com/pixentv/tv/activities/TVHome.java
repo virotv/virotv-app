@@ -220,7 +220,7 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
         main_layout.setNextFocusUpId(menuBarPanel.getId());
         menuBarPanel.setNextFocusDownId(main_layout.getId());
         menuBarPanel.setNextFocusRightId(menuBarPanel.getId());
-        GlobalFuncs.loadImage(GlobalVars.graphics.getAppLogo(), this, appLogo);
+        appLogo.setImageResource(R.drawable.logo);
     }
 
 
@@ -385,7 +385,6 @@ public class TVHome extends FragmentActivity  implements MenuListAdapter.OnButto
                 if (!title.equalsIgnoreCase("home")) { // Check for home page
                     ft.addToBackStack(title); // Add transaction to back stack with page title
                 }
-
                 ft.commit(); // Commit the transaction
             }
 //            new Handler().postDelayed(()->menuItemsRV.getChildAt(0).requestFocus(), 100);

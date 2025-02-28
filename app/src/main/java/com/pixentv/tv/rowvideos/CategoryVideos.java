@@ -122,7 +122,7 @@ public class CategoryVideos extends VerticalGridSupportFragment {
         }
         List<VideoCard> videoCards = new ArrayList<>();
         try {
-            String homeData = "https://pixen.b-cdn.net/" + category.getPath();
+            String homeData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/" + category.getPath();
             String resData = HttpConnect.getReqStr(homeData, requireContext());
             if (resData != null ) {
                 Gson gson = new Gson();

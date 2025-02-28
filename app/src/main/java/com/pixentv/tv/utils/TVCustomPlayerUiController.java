@@ -1,12 +1,17 @@
 package com.pixentv.tv.utils;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.OptIn;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.media3.common.util.UnstableApi;
 
 import com.pixentv.R;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.customui.utils.FadeViewHelper;
@@ -16,6 +21,14 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.utils.YouTubePlayerTracker;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView;
+import com.pixentv.shared.models.VideoCard;
+import com.pixentv.shared.utils.GlobalFuncs;
+import com.pixentv.shared.utils.GlobalVars;
+import com.pixentv.shared.utils.PlayerUtils;
+import com.pixentv.tv.activities.TVPlayerActivity;
+
+import java.util.List;
+import java.util.Objects;
 
 public class TVCustomPlayerUiController extends AbstractYouTubePlayerListener {
     private final YouTubePlayerTracker playerTracker;
@@ -26,7 +39,14 @@ public class TVCustomPlayerUiController extends AbstractYouTubePlayerListener {
     private View custom_playback, controlsContainer;
     private YouTubePlayerSeekBar seekBar;
     ImageButton playBtn;
-
+    ConstraintLayout progressBar;
+    public VideoCard videoCard;
+    boolean firstStart;
+    public String videoId;
+    public boolean isPlaying;
+    private final Handler handler = new Handler();
+    private final Runnable videoPositionTrackingRunnable = this::videoPositionTracking;
+    int videoPos = 0;
     public TVCustomPlayerUiController(Context context, View customPlayerUi, YouTubePlayer youTubePlayer, YouTubePlayerView youTubePlayerView) {
         this.context = context;
         this.youTubePlayer = youTubePlayer;
@@ -39,6 +59,7 @@ public class TVCustomPlayerUiController extends AbstractYouTubePlayerListener {
     }
 
     private void initViews(View playerUi) {
+        progressBar = playerUi.findViewById(R.id.progressBar);
         custom_playback = playerUi.findViewById(R.id.custom_playback);
         seekBar = playerUi.findViewById(R.id.seekbar);
 //        videoCurrentTimeTextView = playerUi.findViewById(R.id.video_current_time);
@@ -61,15 +82,38 @@ public class TVCustomPlayerUiController extends AbstractYouTubePlayerListener {
 //        custom_playback.setVisibility(View.GONE);
     }
 
-    @Override
+    @OptIn(markerClass = UnstableApi.class) @Override
     public void onStateChange(@NonNull YouTubePlayer youTubePlayer, @NonNull PlayerConstants.PlayerState state) {
-        if (state == PlayerConstants.PlayerState.PLAYING || state == PlayerConstants.PlayerState.PAUSED || state == PlayerConstants.PlayerState.VIDEO_CUED) {
-            custom_playback.setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent));
+        isPlaying = state == PlayerConstants.PlayerState.PLAYING;
+        if (state == PlayerConstants.PlayerState.PLAYING  || state == PlayerConstants.PlayerState.VIDEO_CUED) {
+            if (!firstStart) {
+                new Handler().postDelayed(() -> {
+                    youTubePlayer.unMute();
+                    progressBar.setVisibility(View.GONE);
+                    custom_playback.setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent));
+                    handler.postDelayed(videoPositionTrackingRunnable, 1000);
+                }, 3000);
+                firstStart = true;
+            }
+            if (videoId != null){
+                PlayerUtils.addContentToPrefWithTimeKeys(GlobalVars.watchHistoryPref, videoId);
+            }
+        } else if (state == PlayerConstants.PlayerState.PAUSED) {
+            custom_playback.setVisibility(View.VISIBLE);
         } else if (state == PlayerConstants.PlayerState.BUFFERING) {
             custom_playback.setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent));
-            if (custom_playback.getVisibility() != View.VISIBLE) {
-                custom_playback.setVisibility(View.GONE);
+//            if (custom_playback.getVisibility() != View.VISIBLE) {
+//                custom_playback.setVisibility(View.GONE);
+//            }
+        }  else if (state == PlayerConstants.PlayerState.ENDED) {
+            List<VideoCard> videoCards = GlobalFuncs.getAllVideos();
+            if (!videoCards.isEmpty()) {
+                int index = GlobalFuncs.genRandomNum(videoCards.size(), 0);
+                VideoCard videoCard = videoCards.get(index);
+                ((TVPlayerActivity) context).playVideo(videoCard.getId());
             }
+
+            PlayerUtils.sendVideoEnd(GlobalVars.reasonVideoEnd.VIDEO_END, videoPos , videoId);
         }
     }
 
@@ -83,6 +127,21 @@ public class TVCustomPlayerUiController extends AbstractYouTubePlayerListener {
             youTubePlayer.play();
             playBtn.setImageResource(R.drawable.baseline_pause_circle_outline_24);
         }
+    }
+
+    public void onBackPress() {
+        try {
+            handler.removeCallbacks(videoPositionTrackingRunnable);
+            if (videoId != null){
+                PlayerUtils.sendVideoEnd(GlobalVars.reasonVideoEnd.VIDEO_END, videoPos , videoId);
+            }
+        } catch (Exception e) {
+            GlobalFuncs.logError(true,  Objects.requireNonNull(new Object() {}.getClass().getEnclosingMethod()), e);
+        }
+    }
+
+    public void videoPositionTracking() {
+        videoPos +=1;
     }
 //    @SuppressLint("SetTextI18n")
 //    @Override

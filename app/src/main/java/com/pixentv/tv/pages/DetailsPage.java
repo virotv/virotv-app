@@ -216,11 +216,10 @@ public class DetailsPage extends Fragment {
         }
     }
     @OptIn(markerClass = UnstableApi.class) void setDetails() {
-
         if (videoCard == null) return;
 
         detailsTitle.setText(videoCard.getTitle());
-        if (!videoCard.getDescription().isEmpty()) {
+        if (videoCard.getDescription() != null && !videoCard.getDescription().isEmpty()) {
             detailsDesc.setText(videoCard.getDescription());
             detailsDesc.setMovementMethod(new ScrollingMovementMethod());
         } else {
@@ -238,8 +237,8 @@ public class DetailsPage extends Fragment {
             otherDetails +=  "  •  ";
         }
 
-        if (videoCard.getVideoDuration() != null) {
-           otherDetails += GlobalFuncs.formatDuration(Integer.parseInt(videoCard.getVideoDuration()) );
+        if (videoCard.getDuration() > 0) {
+           otherDetails += GlobalFuncs.formatDuration(videoCard.getDuration() );
         }
         detailsDescOther.setText(otherDetails);
         GlobalFuncs.loadImage(videoCard.getThumbnail(), getContext(), details_bg);

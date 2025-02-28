@@ -19,7 +19,9 @@ import androidx.media3.exoplayer.ExoPlayer;
 
 import com.pixentv.R;
 import com.pixentv.shared.models.Analytics;
+import com.pixentv.shared.models.VideoCard;
 import com.pixentv.shared.utils.AppAnalytics;
+import com.pixentv.shared.utils.GlobalFuncs;
 import com.pixentv.shared.utils.GlobalVars;
 import com.pixentv.tv.utils.TVCustomPlayerUiController;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.customui.views.YouTubePlayerSeekBar;
@@ -42,7 +44,7 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
     private final Handler handler = new Handler();
     private final Runnable hideControlsRunnable = this::hideControls;
     TVCustomPlayerUiController tvCustomPlayerUiController;
-
+    YouTubePlayer ytPlayer;
     public TVPlayerActivity newInstance() {
         return  new TVPlayerActivity();
     }
@@ -84,14 +86,16 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
             return false;
         });
 
-        playBtn.setOnClickListener(view -> Log.e("playBtnplayBtn", "playBtnplayBtn"));
-
         YouTubePlayerListener youTubePlayerListener = new AbstractYouTubePlayerListener() {
             @Override
             public void onReady(@NonNull YouTubePlayer youTubePlayer) {
-                super.onReady(youTubePlayer);tvCustomPlayerUiController = new TVCustomPlayerUiController(TVPlayerActivity.this, controls, youTubePlayer, youTubePlayerView);
+                super.onReady(youTubePlayer);
+                ytPlayer = youTubePlayer;
+                ytPlayer.unMute();
+
+                tvCustomPlayerUiController = new TVCustomPlayerUiController(TVPlayerActivity.this, controls, youTubePlayer, youTubePlayerView);
                 youTubePlayer.addListener(tvCustomPlayerUiController);
-                YouTubePlayerUtils.loadOrCueVideo(youTubePlayer, getLifecycle(), videoId, 0f);
+                playVideo(videoId);
             }
         };
 
@@ -152,25 +156,27 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            if (controlsLayout.getVisibility() != View.VISIBLE && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+                tvCustomPlayerUiController.onBackPress();
+                finish();
+                return true;
+            }
             if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_DOWN || event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP) {
                 showControls();
                 return true;  // Consume event
             }
-//
+
             if (playBtn.hasFocus() && (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_CENTER || event.getKeyCode() == KeyEvent.KEYCODE_ENTER) ) {
-                 Log.e("playBtnplayBtn00",  "playBtnplayBtn00");
                  tvCustomPlayerUiController.playPauseContent();
                 return true;  // Consume event
             }
 
             else if (playBtn.hasFocus() && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_RIGHT) {
-                Log.e("requestFocus", "seekbar");
                 seekbar.requestFocus();
                 return true;  // Consume event
             }
 
             else if (seekbar.hasFocus() && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_LEFT ) {
-                Log.e("requestFocus", "playBtn");
                 playBtn.requestFocus();
                 return true;  // Consume event
             }
@@ -192,8 +198,20 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
     }
 
     void hideControls() {
+        if (!tvCustomPlayerUiController.isPlaying) {
+            controlsLayout.setVisibility(View.VISIBLE);
+            return;
+        }
         controlsLayout.setVisibility(View.GONE);
     }
 
+    public void playVideo(String videoId) {
+        if (ytPlayer == null) {
+            return;
+        }
+        tvCustomPlayerUiController.videoId = videoId;
+        YouTubePlayerUtils.loadOrCueVideo(ytPlayer, getLifecycle(), videoId, 0f);
+
+    }
 }
 

@@ -31,8 +31,8 @@ android {
         applicationId "com.pixentv"
         minSdk 24
         targetSdk 34
-        versionCode 12345
-        versionName "VERSION_NAME"
+        versionCode 12346
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
