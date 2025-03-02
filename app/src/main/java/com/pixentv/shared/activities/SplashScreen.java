@@ -32,6 +32,7 @@ import com.pixentv.mobile.utils.MobileUtils;
 import com.pixentv.shared.models.Analytics;
 import com.pixentv.shared.models.Category;
 import com.pixentv.shared.models.PlayList;
+import com.pixentv.shared.models.Settings;
 import com.pixentv.shared.models.plugins.ApplovinModel;
 import com.pixentv.shared.utils.AppAnalytics;
 import com.pixentv.shared.utils.DataOrganizer;
@@ -169,7 +170,7 @@ public class SplashScreen extends FragmentActivity  {
         @Override
         protected Integer  doInBackground(Void... voids) {
             String homeData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/home.json";
-            homeData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/home.json";
+//            homeData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/home.json";
 
             try {
                 String resData = HttpConnect.getReqStr(homeData, splashScreenCtxt);
@@ -199,6 +200,20 @@ public class SplashScreen extends FragmentActivity  {
                     }.getClass().getEnclosingMethod()), e);
                     return feed_error;
                 }
+            }
+
+            String settingsUrl = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/settings.json";
+            try {
+                String resData = HttpConnect.getReqStr(settingsUrl, splashScreenCtxt);
+                if (resData != null ) {
+                    Gson gson = new Gson();
+                    Type listType = new TypeToken<Settings>() {}.getType();
+                    settings = gson.fromJson(resData, listType);
+                }
+            } catch (Exception e) {
+                GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
+                }.getClass().getEnclosingMethod()), e);
+                return feed_error;
             }
             return feed_ok;
         }

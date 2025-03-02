@@ -3,6 +3,8 @@
 
 package com.pixentv.tv.activities;
 
+import static com.pixentv.shared.utils.GlobalVars.settings;
+
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.os.Handler;
@@ -66,6 +68,11 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
         playBtn = controls.findViewById(R.id.playBtn);
         seekbar = controls.findViewById(R.id.seekbar);
         controlsContainer.requestFocus();
+
+        settings.setEnablePlayerTimerBar(true);
+        if (settings.isEnablePlayerTimerBar()) {
+            seekbar.setVisibility(View.INVISIBLE);
+        }
         seekbar.setOnKeyListener((view, i, keyEvent) -> {
             if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
                 if (i == KeyEvent.KEYCODE_DPAD_LEFT) {
@@ -161,8 +168,12 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
                 finish();
                 return true;
             }
-            if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_DOWN || event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP) {
-                showControls();
+            if (event.getKeyCode() == KeyEvent.KEYCODE_DPAD_DOWN || event.getKeyCode() == KeyEvent.KEYCODE_DPAD_UP || event.getKeyCode() == KeyEvent.KEYCODE_DPAD_LEFT || event.getKeyCode() == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                if (controlsLayout.getVisibility() != View.VISIBLE) {
+                    showControls();
+                } else {
+                    hideControls();
+                }
                 return true;  // Consume event
             }
 
@@ -171,15 +182,15 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
                 return true;  // Consume event
             }
 
-            else if (playBtn.hasFocus() && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_RIGHT) {
-                seekbar.requestFocus();
-                return true;  // Consume event
-            }
+//            else if (playBtn.hasFocus() && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_RIGHT) {
+//                seekbar.requestFocus();
+//                return true;  // Consume event
+//            }
 
-            else if (seekbar.hasFocus() && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_LEFT ) {
-                playBtn.requestFocus();
-                return true;  // Consume event
-            }
+//            else if (seekbar.hasFocus() && event.getKeyCode() == KeyEvent.KEYCODE_DPAD_LEFT ) {
+//                playBtn.requestFocus();
+//                return true;  // Consume event
+//            }
         }
 
         return super.dispatchKeyEvent(event);

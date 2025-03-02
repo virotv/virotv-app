@@ -16,6 +16,7 @@
     import com.pixentv.shared.models.PageModel;
     import com.pixentv.shared.models.PlayList;
     import com.pixentv.shared.models.RawFeedInfo;
+    import com.pixentv.shared.models.Settings;
     import com.pixentv.shared.models.VideoCard;
     import com.pixentv.shared.models.graphics.MenuGraphics;
     import com.pixentv.shared.models.plugins.ApplovinModel;
@@ -58,6 +59,7 @@
      */
     public  static Map<String, List<VideoCard>> categoriesVideos = new HashMap<>();
     public  static List<Category> categories = new ArrayList<>();
+    public  static Settings settings;
     public  static List<PlayList> homePlaylists;
     public  static  HashMap<String, List<VideoCard>> categoryMap;
     public static JsonObject logicData = new JsonObject();
