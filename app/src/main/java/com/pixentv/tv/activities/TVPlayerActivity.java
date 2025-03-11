@@ -68,9 +68,8 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTube
         playBtn = controls.findViewById(R.id.playBtn);
         seekbar = controls.findViewById(R.id.seekbar);
         controlsContainer.requestFocus();
-
-        settings.setEnablePlayerTimerBar(true);
-        if (settings.isEnablePlayerTimerBar()) {
+//        settings.setEnablePlayerTimerBar(true);
+        if (!settings.isEnablePlayerTimerBar()) {
             seekbar.setVisibility(View.INVISIBLE);
         }
         seekbar.setOnKeyListener((view, i, keyEvent) -> {

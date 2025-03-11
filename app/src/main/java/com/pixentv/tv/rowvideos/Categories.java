@@ -91,9 +91,9 @@ public class Categories extends VerticalGridSupportFragment {
        try {
            int index = 0;
            for (Category category  : GlobalVars.categories) {
-               if(category.isHasVideos()) {
+//               if(category.isHasVideos()) {
                    mAdapter.add(index++, category);
-               }
+//               }
            }
            setSelectedPosition(clickedItemPos);
        }  catch (Exception e) {

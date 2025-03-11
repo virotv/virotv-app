@@ -36,8 +36,6 @@
         android:name="android.hardware.location.gps"
         android:required="false" />
 
-
-
     <application
         android:name="com.pixentv.tv.utils.MyApplication"
         android:allowBackup="true"

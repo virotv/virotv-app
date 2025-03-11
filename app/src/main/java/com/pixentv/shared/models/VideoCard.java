@@ -15,7 +15,7 @@ public class VideoCard implements Parcelable {
     private String id;
     private String title;
     private int duration;
-    private int views;
+    private long views;
     private String url;
     private String description;
     private String thumbnail;
@@ -191,7 +191,7 @@ public class VideoCard implements Parcelable {
         this.duration = duration;
     }
 
-    public int getViews() {
+    public long getViews() {
         return views;
     }
 
@@ -428,7 +428,7 @@ public class VideoCard implements Parcelable {
         parcel.writeString(videoQuality);
         parcel.writeString(audioQuality);
         parcel.writeInt(is_live_streaming ? 1 : 0);
-        parcel.writeInt(views);
+        parcel.writeLong(views);
         parcel.writeString(likes);
         parcel.writeString(videoDuration);
         parcel.writeList(captions);

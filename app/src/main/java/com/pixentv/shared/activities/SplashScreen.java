@@ -169,9 +169,25 @@ public class SplashScreen extends FragmentActivity  {
         @SuppressLint("SimpleDateFormat")
         @Override
         protected Integer  doInBackground(Void... voids) {
-            String homeData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/home.json";
-//            homeData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/home.json";
+            String settingsUrl = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/settings.json";
+            try {
+                String resData = HttpConnect.getReqStr(settingsUrl, splashScreenCtxt);
+                if (resData != null ) {
+                    Gson gson = new Gson();
+                    Type listType = new TypeToken<Settings>() {}.getType();
+                    settings = gson.fromJson(resData, listType);
+                }
+            } catch (Exception e) {
+                GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
+                }.getClass().getEnclosingMethod()), e);
+                return feed_error;
+            }
 
+
+            String homeData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/home.json";
+            if (settings.isTest()){
+                homeData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/home_test.json";
+            }
             try {
                 String resData = HttpConnect.getReqStr(homeData, splashScreenCtxt);
                 if (resData != null ) {
@@ -186,7 +202,13 @@ public class SplashScreen extends FragmentActivity  {
             }
 
 
-            String categoriesData = "https://github.com/ayodorigan/pixent-tv-assets/raw/refs/heads/main/pixen_categories.json";
+            String categoriesData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/pixen_categories.json";
+            settings.setTest(false);
+            if (settings.isTest()){
+                categoriesData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/pixen_categories_test.json";
+            }
+            Log.e("categoriesData", categoriesData);
+
             if (categories.isEmpty()) {
                 try {
                     String resData = HttpConnect.getReqStr(categoriesData, splashScreenCtxt);
@@ -200,20 +222,6 @@ public class SplashScreen extends FragmentActivity  {
                     }.getClass().getEnclosingMethod()), e);
                     return feed_error;
                 }
-            }
-
-            String settingsUrl = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/settings.json";
-            try {
-                String resData = HttpConnect.getReqStr(settingsUrl, splashScreenCtxt);
-                if (resData != null ) {
-                    Gson gson = new Gson();
-                    Type listType = new TypeToken<Settings>() {}.getType();
-                    settings = gson.fromJson(resData, listType);
-                }
-            } catch (Exception e) {
-                GlobalFuncs.logError(false,  Objects.requireNonNull(new Object() {
-                }.getClass().getEnclosingMethod()), e);
-                return feed_error;
             }
             return feed_ok;
         }

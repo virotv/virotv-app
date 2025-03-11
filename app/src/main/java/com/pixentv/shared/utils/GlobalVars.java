@@ -57,14 +57,16 @@
     /**
      * Objects
      */
+    public static boolean IS_TEST = true;
     public  static Map<String, List<VideoCard>> categoriesVideos = new HashMap<>();
     public  static List<Category> categories = new ArrayList<>();
-    public  static Settings settings;
-    public  static List<PlayList> homePlaylists;
+    public  static Settings settings = new Settings();
+    public  static List<PlayList> homePlaylists = new ArrayList<>();
     public  static  HashMap<String, List<VideoCard>> categoryMap;
     public static JsonObject logicData = new JsonObject();
     public static JsonObject feedMainData = new JsonObject();
     public static final Map<String, String> constantMacros = new HashMap<>();
+
 
     /**
      * Models

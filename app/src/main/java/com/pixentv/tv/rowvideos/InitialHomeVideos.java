@@ -27,6 +27,7 @@ import androidx.leanback.widget.Row;
 import androidx.leanback.widget.RowPresenter;
 import androidx.leanback.widget.VerticalGridView;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.pixentv.shared.models.Analytics;
 import com.pixentv.shared.models.PageModel;
@@ -45,6 +46,7 @@ import com.pixentv.tv.presenters.CustomRowHeaderPresenter;
 import com.pixentv.tv.utils.FragmentViewModel;
 import com.pixentv.tv.utils.TVUtils;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -83,33 +85,33 @@ public class InitialHomeVideos extends RowsSupportFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         recyclerView = getVerticalGridView(); // Works for RowsSupportFragment
-//        if (recyclerView != null) {
-//            RecyclerView.RecycledViewPool viewPool = new RecyclerView.RecycledViewPool();
-//            recyclerView.setRecycledViewPool(viewPool);
-//            recyclerView.setHasFixedSize(true); // Prevents layout recalculations
-//            recyclerView.setDrawingCacheEnabled(true); // Enable drawing cache
-//            recyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH); // Higher quality
-//            Objects.requireNonNull(recyclerView.getLayoutManager()).setItemPrefetchEnabled(true);
-//            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-//                int lastScrollY = 0;
-//                @Override
-//                public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
-//                    super.onScrolled(recyclerView, dx, dy);
-//
-//                    if (dy > 0) {
-//                        tvHome.menuBarPanel.setVisibility(View.GONE);
-//                        // Scrolling Down
-////                    onScrollDown();
-//                    } else if (dy < 0) {
-//                        if (selectedRowPos == 0){
-//                            tvHome.menuBarPanel.setVisibility(View.VISIBLE);
-//                        }
-//                        // Scrolling Up
-////                    onScrollUp();
-//                    }
-//                }
-//            });
-//        }
+        if (recyclerView != null) {
+            RecyclerView.RecycledViewPool viewPool = new RecyclerView.RecycledViewPool();
+            recyclerView.setRecycledViewPool(viewPool);
+            recyclerView.setHasFixedSize(true); // Prevents layout recalculations
+            recyclerView.setDrawingCacheEnabled(true); // Enable drawing cache
+            recyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH); // Higher quality
+            Objects.requireNonNull(recyclerView.getLayoutManager()).setItemPrefetchEnabled(true);
+            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                int lastScrollY = 0;
+                @Override
+                public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
+                    super.onScrolled(recyclerView, dx, dy);
+
+                    if (dy > 0) {
+                        tvHome.menuBarPanel.setVisibility(View.GONE);
+                        // Scrolling Down
+//                    onScrollDown();
+                    } else if (dy < 0) {
+                        if (selectedRowPos == 0){
+                            tvHome.menuBarPanel.setVisibility(View.VISIBLE);
+                        }
+                        // Scrolling Up
+//                    onScrollUp();
+                    }
+                }
+            });
+        }
     }
 
     @Override
@@ -154,12 +156,7 @@ public class InitialHomeVideos extends RowsSupportFragment {
            int index = 0;
            for (PlayList playList  : GlobalVars.homePlaylists) {
                List<VideoCard> videoCards = playList.getVideos();
-//               if (Objects.equals(playList.getEntity_id(), GlobalVars.cwPlayListId)) {
-//                   String[] cwIds = PlayerUtils.getCwVideoIdsSortedByTime().toArray(new String[0]);
-//                   playList.setItemIds(cwIds);
-//                   videoCards = DataOrganizer.getPlayListVideos(playList);
-//               }
-
+               Collections.shuffle(videoCards);
                if (!videoCards.isEmpty()) {
                    HeaderItem cardPresenterHeader = new HeaderItem(index, playList.getName());
                    ArrayObjectAdapter cardRowAdapter;

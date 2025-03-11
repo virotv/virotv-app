@@ -10,6 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.widget.GridLayout;
 
@@ -66,6 +67,7 @@ public class SearchVideos extends VerticalGridSupportFragment  implements Sugges
         pageGraphics = Graphics.getPageGraphics(pageModel);
         this.tvSearchPage = tvSearchPage;
         allVideos = GlobalFuncs.getAllVideos();
+        Log.e("allVideosallVideos", allVideos.size() + "");
     }
 
 //    @Override
@@ -177,11 +179,12 @@ public class SearchVideos extends VerticalGridSupportFragment  implements Sugges
 
     public List<VideoCard> getPreviousSearches() {
         List<VideoCard> previousSearches = DataOrganizer.getVideosByPrefIds(GlobalVars.previousSearchList);
-        if (previousSearches.isEmpty()) {
-            previousSearches = allVideos.subList(0, 50);
+        if (previousSearches.isEmpty() ) {
+
+            previousSearches = allVideos.subList(0, Math.min(allVideos.size(), 50));
         } else {
           if (previousSearches.size() <=50) {
-              previousSearches.addAll(allVideos.subList(0, 50 - previousSearches.size()));
+              previousSearches.addAll(allVideos.subList(0, Math.min(allVideos.size(), 50 - previousSearches.size())));
           }
         }
         return previousSearches;

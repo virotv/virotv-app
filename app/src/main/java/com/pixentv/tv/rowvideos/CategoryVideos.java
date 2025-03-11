@@ -2,6 +2,9 @@
 
 package com.pixentv.tv.rowvideos;
 
+import static com.pixentv.shared.utils.GlobalVars.categoriesVideos;
+import static com.pixentv.shared.utils.GlobalVars.settings;
+
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -38,6 +41,7 @@ import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
@@ -106,7 +110,6 @@ public class CategoryVideos extends VerticalGridSupportFragment {
 
             handler.post(() -> {
                 if (videoCards != null) {
-                    Log.e("videoCardsvideoCards", videoCards.size()+"");
                     for (VideoCard videoCard : videoCards) {
                         mAdapter.add(videoCard);
                     }
@@ -123,11 +126,18 @@ public class CategoryVideos extends VerticalGridSupportFragment {
         List<VideoCard> videoCards = new ArrayList<>();
         try {
             String homeData = "https://cdn.jsdelivr.net/gh/ayodorigan/pixent-tv-assets/" + category.getPath();
+            if (settings.isTest()){
+                homeData = "https://raw.githubusercontent.com/ayodorigan/pixent-tv-assets/refs/heads/main/" + category.getPath();
+                homeData = homeData.replace(".json", "_test.json");
+            }
             String resData = HttpConnect.getReqStr(homeData, requireContext());
             if (resData != null ) {
+                Log.e("categoriesVideos", categoriesVideos.size() + "");
                 Gson gson = new Gson();
                 Type listType = new TypeToken<List<VideoCard>>() {}.getType();
                 videoCards = gson.fromJson(resData, listType);
+
+//                Collections.shuffle(videoCards);
                 GlobalVars.categoriesVideos.put(category.getId(), videoCards);
             }
         } catch (Exception e) {
