@@ -93,15 +93,12 @@ public class InitialHomeVideos extends RowsSupportFragment {
             recyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH); // Higher quality
             Objects.requireNonNull(recyclerView.getLayoutManager()).setItemPrefetchEnabled(true);
             recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                int lastScrollY = 0;
                 @Override
                 public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
                     super.onScrolled(recyclerView, dx, dy);
 
                     if (dy > 0) {
                         tvHome.menuBarPanel.setVisibility(View.GONE);
-                        // Scrolling Down
-//                    onScrollDown();
                     } else if (dy < 0) {
                         if (selectedRowPos == 0){
                             tvHome.menuBarPanel.setVisibility(View.VISIBLE);

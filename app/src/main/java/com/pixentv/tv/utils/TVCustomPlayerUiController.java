@@ -102,7 +102,7 @@ public class TVCustomPlayerUiController extends AbstractYouTubePlayerListener {
             custom_playback.setVisibility(View.VISIBLE);
         } else if (state == PlayerConstants.PlayerState.BUFFERING) {
             custom_playback.setBackgroundColor(ContextCompat.getColor(context, android.R.color.transparent));
-//            if (custom_playback.getVisibility() != View.VISIBLE) {
+//            if (custom_playback.getVisibility() == View.VISIBLE) {
 //                custom_playback.setVisibility(View.GONE);
 //            }
         }  else if (state == PlayerConstants.PlayerState.ENDED) {
